@@ -17,9 +17,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
-    /* ─── DYNAMIC THEME CONFIGURATOR ─── */
+    /* ─── DYNAMIC CORE THEME CONFIGURATOR ─── */
     :root {
-      --header-height: 150px; /* Calculated dynamically at runtime */
+      --header-height: 150px; /* Recalculated dynamically for dynamic stickiness offsets */
     }
     
     body {
@@ -265,16 +265,6 @@
     }
 
     /* ─── SLEEK STICKY "WHAT'S NEXT" COUNTDOWN BANNER ─── */
-    .sticky-next-wrapper {
-      position: -webkit-sticky;
-      position: sticky;
-      top: var(--header-height);
-      z-index: 90;
-      background: var(--bg);
-      padding: 12px 0 24px 0; /* Creates whitespace buffer to mask lower timeline elements beautifully */
-      margin-bottom: 8px;
-    }
-
     .whats-next-banner {
       background: var(--accent-light);
       border: 1px solid var(--line);
@@ -287,6 +277,17 @@
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
+    }
+
+    /* Sticky container covering entire timeline background offset for Option 1 */
+    .sticky-next-wrapper {
+      position: -webkit-sticky;
+      position: sticky;
+      top: var(--header-height);
+      z-index: 90;
+      background: var(--bg);
+      padding: 12px 0 24px 0; /* Generous bottom spacing creates a perfect background shield */
+      margin-bottom: 8px;
     }
 
     .whats-next-content {
@@ -337,6 +338,75 @@
       font-weight: 700;
       color: var(--muted);
       letter-spacing: 0.05em;
+    }
+
+    /* ─── MOBILE AND TABLET FLOATING TAB BAR (MATCHES REFERENCE IMAGE) ─── */
+    .app-bottom-bar-wrapper {
+      display: none;
+    }
+
+    @media (max-width: 1023px) {
+      /* Hide standard header navigation tabs on mobile/tablet viewports completely */
+      .app-header .nav-tabs {
+        display: none !important;
+      }
+
+      /* Anchor the bottom fixed navigation bar precisely to viewport bottom */
+      .app-bottom-bar-wrapper {
+        display: block;
+        position: fixed;
+        bottom: 16px; /* Floating pill layout */
+        left: 16px;
+        right: 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--r-xl); /* Matches Francis Roberts - GenAI & the Media  Week 1.jpg rounded pill look */
+        box-shadow: var(--shadow-md);
+        z-index: 1000;
+        padding: 6px 12px;
+      }
+
+      .bottom-bar-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        width: 100%;
+      }
+
+      .bottom-bar-btn {
+        background: transparent;
+        border: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        color: var(--ink2);
+        font-family: var(--font-body);
+        font-weight: 500;
+        font-size: 0.72rem;
+        cursor: pointer;
+        padding: 6px 14px;
+        border-radius: 99px;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        text-align: center;
+        min-width: 64px;
+      }
+
+      .bottom-bar-btn .icon {
+        font-size: 1.25rem;
+        transition: transform 0.15s ease;
+      }
+
+      .bottom-bar-btn:active .icon {
+        transform: scale(0.9);
+      }
+
+      /* Active tab mimics selection badge aesthetic */
+      .bottom-bar-btn.active {
+        color: var(--accent);
+        background: var(--accent-light);
+        font-weight: 700;
+      }
     }
 
     /* ─── EVENT CARDS WITH CONSOLIDATED RSVPs ─── */
@@ -773,6 +843,15 @@
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.05em;
+    }
+
+    /* Admin layout rules based on viewports */
+    @media (max-width: 1023px) {
+      /* Hide standard top header triggers on mobile/tablet screens */
+      #systemBadgeGroup #btnAdminAccess,
+      #systemBadgeGroup #btnAdminLogout {
+        display: none !important;
+      }
     }
 
     /* ─── SYSTEM MODALS & TOASTS ─── */
@@ -1243,6 +1322,12 @@
         <div id="mobileChatContainerPlaceholder"></div>
       </section>
 
+      <!-- Mobile Gated Administrative Triggers (Docked securely underneath content timeline scroll pane) -->
+      <div class="mobile-admin-footer-row" style="margin-top: 48px; text-align: center; padding: 12px 16px;">
+        <button id="btnAdminAccessMobile" class="btn" style="box-shadow: var(--shadow-sm);" onclick="showAdminGateModal()">Admin Panel</button>
+        <button id="btnAdminLogoutMobile" class="btn" style="display: none; background: var(--rose-light); color: var(--rose); box-shadow: var(--shadow-sm);" onclick="handleAdminLogout()">Exit Admin</button>
+      </div>
+
     </div>
 
     <!-- Right Pane: Desktop Persistent Group Chat -->
@@ -1283,7 +1368,7 @@
     </nav>
   </div>
 
-  <!-- Footer with branding block (Cleaned of all credits) -->
+  <!-- Footer with branding block -->
   <footer class="footer-credit">
     <div style="font-size: 1.1rem; font-weight: 800; color: var(--accent); margin-bottom: 4px;">Northwestern University</div>
     <div style="font-size: 0.72rem; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 12px;">MSC Program · Class of 2026</div>
@@ -1501,7 +1586,7 @@
     let localUserId = localStorage.getItem("local_user_id") || "";
     let isAdmin = false;
     let pollingInterval = null;
-    let nextEventStickyMode = "inline"; // Option 1 is standard
+    let nextEventStickyMode = "inline"; // Permanently configured standard
     let celebrationAudioTrack = null;
 
     // Database state caches
@@ -1518,7 +1603,7 @@
       const header = document.querySelector(".app-header");
       if (header) {
         const height = header.offsetHeight;
-        document.documentElement.style.setProperty("--header-height", height + "px");
+        document.documentElement.style.setProperty("--header-height", `${height}px`);
       }
     }
     window.addEventListener("resize", updateHeaderHeightCSSVar);
@@ -1527,40 +1612,40 @@
     // Category / Keyword Mappings for client-side display elements without changing database tables
     function getEventMetadata(title) {
       const lower = title.toLowerCase();
-      if (lower.indexOf("check-in") !== -1 || lower.indexOf("thewit") !== -1) {
+      if (lower.includes("check-in") || lower.includes("thewit")) {
         return { neighborhood: "Loop", website: "https://thewithotel.com" };
       }
-      if (lower.indexOf("welcome") !== -1 || lower.indexOf("tree house") !== -1) {
+      if (lower.includes("welcome") || lower.includes("tree house")) {
         return { neighborhood: "River North", website: "https://www.treehousechicago.com" };
       }
-      if (lower.indexOf("boat") !== -1 || lower.indexOf("beach") !== -1) {
+      if (lower.includes("boat") || lower.includes("beach")) {
         return { neighborhood: "Streeterville", website: "https://www.chicagoscene.com" };
       }
-      if (lower.indexOf("fiesta") !== -1 || lower.indexOf("pizzeria") !== -1) {
+      if (lower.includes("fiesta") || lower.includes("pizzeria")) {
         return { neighborhood: "Kenwood", website: "https://italianfiestapizzeria.com" };
       }
-      if (lower.indexOf("five") !== -1 || lower.indexOf("dime") !== -1 || lower.indexOf("leadership") !== -1) {
+      if (lower.includes("five") || lower.includes("dime") || lower.includes("leadership")) {
         return { neighborhood: "Evanston", website: "https://www.fiveanddimeevanston.com" };
       }
-      if (lower.indexOf("obama") !== -1 || lower.indexOf("presidential") !== -1) {
+      if (lower.includes("obama") || lower.includes("presidential")) {
         return { neighborhood: "Jackson Park", website: "https://www.obama.org/opc" };
       }
-      if (lower.indexOf("winery") !== -1 || lower.indexOf("bronzeville") !== -1) {
+      if (lower.includes("winery") || lower.includes("bronzeville")) {
         return { neighborhood: "Bronzeville", website: "https://bronzevillewinery.com" };
       }
-      if (lower.indexOf("convocation") !== -1 || lower.indexOf("commencement") !== -1 || lower.indexOf("cahn") !== -1) {
+      if (lower.includes("convocation") || lower.includes("commencement") || lower.includes("cahn")) {
         return { neighborhood: "Evanston (Campus)", website: "https://www.communication.northwestern.edu" };
       }
-      if (lower.indexOf("reception") !== -1 || lower.indexOf("parkes") !== -1) {
+      if (lower.includes("reception") || lower.includes("parkes")) {
         return { neighborhood: "Evanston (Campus)", website: "https://www.northwestern.edu" };
       }
-      if (lower.indexOf("downtime") !== -1 || lower.indexOf("reset") !== -1) {
+      if (lower.includes("downtime") || lower.includes("reset")) {
         return { neighborhood: "Chicago", website: "" };
       }
-      if (lower.indexOf("rpm") !== -1 || lower.indexOf("italian") !== -1) {
+      if (lower.includes("rpm") || lower.includes("italian")) {
         return { neighborhood: "River North", website: "https://www.rpmrestaurants.com/rpm-italian-chicago" };
       }
-      if (lower.indexOf("batter") !== -1 || lower.indexOf("berries") !== -1 || lower.indexOf("farewell") !== -1) {
+      if (lower.includes("batter") || lower.includes("berries") || lower.includes("farewell")) {
         return { neighborhood: "Lincoln Park", website: "https://batterandberries.com" };
       }
       return { neighborhood: "Chicago", website: "" };
@@ -1683,7 +1768,7 @@
           celebrationAudioTrack.pause();
           celebrationAudioTrack.currentTime = 0;
         } catch (e) {}
-        celebrationAudioTrack = null;
+          celebrationAudioTrack = null;
       }
 
       activeAudioNodes.forEach(node => {
@@ -1833,10 +1918,19 @@
         isAdmin = true;
         const ab = document.getElementById("adminBadge");
         if (ab) ab.style.display = "inline-flex";
+        
+        // Sync desktop buttons
         const logoutBtn = document.getElementById("btnAdminLogout");
         if (logoutBtn) logoutBtn.style.display = "inline-flex";
         const accessBtn = document.getElementById("btnAdminAccess");
         if (accessBtn) accessBtn.style.display = "none";
+
+        // Sync mobile buttons
+        const logoutBtnMob = document.getElementById("btnAdminLogoutMobile");
+        if (logoutBtnMob) logoutBtnMob.style.display = "inline-flex";
+        const accessBtnMob = document.getElementById("btnAdminAccessMobile");
+        if (accessBtnMob) accessBtnMob.style.display = "none";
+
         document.querySelectorAll(".admin-only").forEach(el => el.style.display = "block");
       }
 
@@ -2018,36 +2112,6 @@
       startPollingFallback();
     }
 
-    // ─── TAB NAVIGATION MANAGER ───
-    document.querySelectorAll(".nav-tab-btn, .bottom-bar-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        // Sync active state indicators for both tab elements (Top nav and Mobile nav)
-        const targetTab = btn.dataset.tab;
-        
-        document.querySelectorAll(".nav-tab-btn, .bottom-bar-btn").forEach(b => {
-          if (b.dataset.tab === targetTab) {
-            b.classList.add("active");
-          } else {
-            b.classList.remove("active");
-          }
-        });
-
-        document.querySelectorAll(".tab-page").forEach(page => page.classList.remove("active"));
-        
-        const activeTabId = "page-" + targetTab;
-        const activePage = document.getElementById(activeTabId);
-        if (activePage) activePage.classList.add("active");
-
-        // Specific actions on tab opens
-        if (targetTab === "chat") {
-          scrollChatToBottom();
-        }
-        
-        // Recalculate dynamic sticky placement metric
-        setTimeout(updateHeaderHeightCSSVar, 50);
-      });
-    });
-
     // ─── GUEST USER REGISTRY ───
     function showIdentityModal() {
       openModal("modalIdentity");
@@ -2117,7 +2181,7 @@
         mapLink.style.display = "none";
       }
 
-      // Attach targets cleanly using epoch values instead of string templates
+      // Attach global next event trigger logic for countdown clock using pure numerical epoch to avoid standard timezone issues
       const [y, m, d] = nextEvent.event_date.split("-").map(Number);
       const [hr, min, sec] = (nextEvent.start_time || "00:00:00").split(":").map(Number);
       const targetDate = new Date(y, m - 1, d, hr, min, sec || 0);
@@ -2138,7 +2202,6 @@
             return;
           }
 
-          // Calculate friendly readable formats: Days, Hours, Minutes, Seconds
           const days = Math.floor(diff / (1000 * 60 * 60 * 24));
           const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
           const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
@@ -2196,7 +2259,7 @@
           const meta = getEventMetadata(evt.title);
 
           // Rich description lookup safeguard (Always pulls complete 2-3 sentence overview)
-          const fallbackMatch = SEED_EVENTS.find(function(se) { return se.id === evt.id || se.title === evt.title; });
+          const fallbackMatch = SEED_EVENTS.find(se => se.id === evt.id || se.title === evt.title);
           const richDescription = evt.description || (fallbackMatch ? fallbackMatch.description : "");
 
           // Check if RSVP is enabled to render consolidated RSVPs directly on cards
@@ -2204,7 +2267,7 @@
           if (evt.rsvp_enabled) {
             let myStatus = null;
             if (guestName) {
-              const found = cachedRsvps.find(function(r) { return r.event_id === evt.id && r.guest_name === guestName; });
+              const found = cachedRsvps.find(r => r.event_id === evt.id && r.guest_name === guestName);
               if (found) myStatus = found.status;
             }
 
@@ -2213,9 +2276,9 @@
             }
 
             // Summary counts
-            const responders = cachedRsvps.filter(function(r) { return r.event_id === evt.id; });
-            const countGoing = responders.filter(function(r) { return r.status === "going"; }).length;
-            const countMaybe = responders.filter(function(r) { return r.status === "maybe"; }).length;
+            const responders = cachedRsvps.filter(r => r.event_id === evt.id);
+            const countGoing = responders.filter(r => r.status === "going").length;
+            const countMaybe = responders.filter(r => r.status === "maybe").length;
             const summaryStr = responders.length > 0 ? "Going: " + countGoing + " · Maybe: " + countMaybe : "No responses logged yet";
 
             rsvpBlockHTML = `
@@ -2246,7 +2309,7 @@
             : "";
 
           // Comments enabled indicators
-          const commentsCount = cachedComments.filter(function(c) { return c.announcement_id === null && c.text.indexOf("[event_" + evt.id + "]") === 0; }).length;
+          const commentsCount = cachedComments.filter(c => c.announcement_id === null && c.text.startsWith("[event_" + evt.id + "]")).length;
           const commentsIndicator = evt.comments_enabled 
             ? `<button class="btn sm" onclick="openEventDetailModal('${evt.id}')" style="font-size: 0.75rem; padding: 4px 10px; margin-left: 8px;">💬 Comments (${commentsCount})</button>`
             : "";
@@ -2325,8 +2388,15 @@
       isAdmin = true;
       localStorage.setItem("is_admin", "true");
       document.getElementById("adminBadge").style.display = "inline-flex";
+      
+      // Update desktop buttons
       document.getElementById("btnAdminLogout").style.display = "inline-flex";
       document.getElementById("btnAdminAccess").style.display = "none";
+      
+      // Update mobile buttons
+      document.getElementById("btnAdminLogoutMobile").style.display = "inline-flex";
+      document.getElementById("btnAdminAccessMobile").style.display = "none";
+
       document.querySelectorAll(".admin-only").forEach(el => el.style.display = "block");
 
       closeModal("modalAdminGate");
@@ -2340,8 +2410,15 @@
       isAdmin = false;
       localStorage.setItem("is_admin", "false");
       document.getElementById("adminBadge").style.display = "none";
+      
+      // Update desktop buttons
       document.getElementById("btnAdminLogout").style.display = "none";
       document.getElementById("btnAdminAccess").style.display = "inline-flex";
+      
+      // Update mobile buttons
+      document.getElementById("btnAdminLogoutMobile").style.display = "none";
+      document.getElementById("btnAdminAccessMobile").style.display = "inline-flex";
+
       document.querySelectorAll(".admin-only").forEach(el => el.style.display = "none");
       
       await handleAuthSessionSetup();
@@ -2367,7 +2444,7 @@
     }
 
     function showEditEventModal(eventId) {
-      const evt = cachedEvents.find(function(e) { return e.id === eventId; });
+      const evt = cachedEvents.find(e => e.id === eventId);
       if (!evt) return;
 
       document.getElementById("eventModalTitle").textContent = "Modify Event";
@@ -2438,7 +2515,7 @@
 
     // ─── ADD TO CALENDAR / ICS FILE GENERATION ───
     function downloadCalendarInvite(eventId) {
-      const evt = cachedEvents.find(function(e) { return e.id === eventId; });
+      const evt = cachedEvents.find(e => e.id === eventId);
       if (!evt) return;
 
       const title = evt.title;
@@ -2589,13 +2666,13 @@
     // ─── INDIVIDUAL EVENT DETAIL VIEW / DISCUSSIONS ───
     let currentDetailEventId = null;
     function openEventDetailModal(eventId) {
-      const evt = cachedEvents.find(function(e) { return e.id === eventId; });
+      const evt = cachedEvents.find(e => e.id === eventId);
       if (!evt) return;
 
       currentDetailEventId = eventId;
       document.getElementById("detailEventTitle").textContent = evt.title;
       
-      const fallbackMatch = SEED_EVENTS.find(function(se) { return se.id === evt.id || se.title === evt.title; });
+      const fallbackMatch = SEED_EVENTS.find(se => se.id === evt.id || se.title === evt.title);
       const richDesc = evt.description || (fallbackMatch ? fallbackMatch.description : "");
       document.getElementById("detailEventDesc").textContent = richDesc || "No specific instructions provided.";
       document.getElementById("detailEventLoc").textContent = evt.location ? "🗺️ Address: " + evt.location : "📍 Location: On site";
@@ -2619,7 +2696,7 @@
       wrapper.innerHTML = "";
 
       const prefix = "[event_" + currentDetailEventId + "]";
-      const filtered = cachedComments.filter(function(c) { return c.announcement_id === null && c.text.indexOf(prefix) === 0; });
+      const filtered = cachedComments.filter(c => c.announcement_id === null && c.text.startsWith(prefix));
 
       if (filtered.length === 0) {
         wrapper.innerHTML = `<p style="font-size: 0.8rem; color: var(--muted); font-style: italic; padding: 10px 0;">No comments added yet.</p>`;
@@ -2688,7 +2765,7 @@
         return;
       }
 
-      const previousRsvp = cachedRsvps.find(function(r) { return r.event_id === eventId && r.guest_name === guestName; });
+      const previousRsvp = cachedRsvps.find(r => r.event_id === eventId && r.guest_name === guestName);
       const isNewGoing = (status === "going") && (!previousRsvp || previousRsvp.status !== "going");
 
       showToast("Updating response status...");
@@ -2716,13 +2793,13 @@
       await fetchInitialDatabasePayload();
 
       if (isNewGoing) {
-        const targetEvt = cachedEvents.find(function(e) { return e.id === eventId; });
+        const targetEvt = cachedEvents.find(e => e.id === eventId);
         launchRsvpCelebration(targetEvt ? targetEvt.title : "Graduation Celebration");
         
         const card = document.getElementById("rsvp-evt-card-" + eventId);
         if (card) {
           card.classList.add("celebrating");
-          setTimeout(function() { card.classList.remove("celebrating"); }, 3000);
+          setTimeout(() => card.classList.remove("celebrating"), 3000);
         }
       }
     }
@@ -2740,7 +2817,7 @@
       
       banner.classList.remove("hide");
       banner.classList.add("show");
-      setTimeout(function() {
+      setTimeout(() => {
         banner.classList.remove("show");
         banner.classList.add("hide");
       }, 3500);
@@ -2781,7 +2858,7 @@
       // Schedule rockets - 6 staggered over 0-1300ms
       const rocketXPositions = [.12, .28, .44, .56, .72, .88];
       rocketXPositions.forEach((rx, i) => {
-        setTimeout(function() {
+        setTimeout(() => {
           const targetY = H * (.1 + Math.random() * .35);
           particles.push({
             type: 'rocket',
@@ -2802,7 +2879,7 @@
       });
 
       // Corner Cannons fire at 1500ms
-      setTimeout(function() {
+      setTimeout(() => {
         for (let i = 0; i < 65; i++) {
           const angle = -Math.PI / 4 + (Math.random() - .5) * .9;
           const speed = Math.random() * 10 + 5;
@@ -2818,7 +2895,7 @@
       // Staggered screen bursts at 1700ms onwards
       const burstPoints = [[.2,.25],[.8,.2],[.5,.12],[.15,.6],[.85,.55],[.5,.45]];
       burstPoints.forEach(([rx, ry], i) => {
-        setTimeout(function() { addBurst(rx*W, ry*H, 50); }, 1700 + i * 180);
+        setTimeout(() => addBurst(rx*W, ry*H, 50), 1700 + i * 180);
       });
 
       let tick = 0;
@@ -3265,7 +3342,7 @@
         return;
       }
 
-      const existing = cachedReactions.find(function(r) { return r.message_id === msgId && r.guest_name === guestName && r.emoji === emoji; });
+      const existing = cachedReactions.find(r => r.message_id === msgId && r.guest_name === guestName && r.emoji === emoji);
 
       if (existing) {
         const { error } = await supabaseClient.from("message_reactions").delete().eq("id", existing.id);
@@ -3316,7 +3393,7 @@
           
           wrapper.className = "chat-bubble-wrapper " + (isMe ? 'me' : 'other');
 
-          const reactions = cachedReactions.filter(function(r) { return r.message_id === msg.id; });
+          const reactions = cachedReactions.filter(r => r.message_id === msg.id);
           const reactionCounts = {};
           reactions.forEach(r => {
             reactionCounts[r.emoji] = (reactionCounts[r.emoji] || 0) + 1;
@@ -3324,7 +3401,7 @@
 
           let reactionsHTML = "";
           Object.keys(reactionCounts).forEach(emoji => {
-            const hasMyReaction = reactions.some(function(r) { return r.emoji === emoji && r.guest_name === guestName; });
+            const hasMyReaction = reactions.some(r => r.emoji === emoji && r.guest_name === guestName);
             reactionsHTML += `
               <span class="reaction-badge ${hasMyReaction ? 'active' : ''}" onclick="toggleEmojiReaction('${msg.id}', '${emoji}')">
                 ${emoji} <span>${reactionCounts[emoji]}</span>
