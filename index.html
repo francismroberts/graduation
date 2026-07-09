@@ -1,0 +1,3525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Francis Roberts Northwestern MSC Graduation Weekend 2026</title>
+  
+  <!-- Favicons using Northwestern N Mark -->
+  <link class="favicon" rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%234E2A84'/><text y='.75em' x='50%' font-size='70' font-family='Poppins, sans-serif' font-weight='800' fill='white' text-anchor='middle' dominant-baseline='middle'>N</text></svg>">
+  
+  <!-- Web App Manifest for PWA Support -->
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Francis Northwestern Graduation","short_name":"Francis Grad 2026","start_url":".","display":"standalone","background_color":"%23fafaf9","theme_color":"%234E2A84","description":"Single source of truth for Francis Roberts graduation weekend.","icons":[{"src":"data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><rect width=%27100%27 height=%27100%27 fill=%27%234E2A84%27/><text y=%27.75em%27 x=%2750%25%27 font-size=%2770%27 font-family=%27Poppins, sans-serif%27 font-weight=%27800%27 fill=%27white%27 text-anchor=%27middle%27>N</text></svg>","sizes":"192x192","type":"image/svg+xml"},{"src":"data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><rect width=%27100%27 height=%27100%27 fill=%27%234E2A84%27/><text y=%27.75em%27 x=%2750%25%27 font-size=%2770%27 font-family=%27Poppins, sans-serif%27 font-weight=%27800%27 fill=%27white%27 text-anchor=%27middle%27 dominant-baseline=%27middle%27>N</text></svg>","sizes":"512x512","type":"image/svg+xml"}]}' />
+
+  <!-- Google Fonts: Poppins (headlines) and Inter (body and UI text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── DYNAMIC CORE THEME CONFIGURATOR ─── */
+    
+    /* Theme 1: Minimalist Chic (Default & Cleanest) */
+    body {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --surface-hover: #fcfcfc;
+      --surface2: #f5f4f2;
+      --line: #e7e5e4;
+      --ink: #342F2E;        /* Northwestern brand rich black 80% */
+      --ink2: #716C6B;       /* Northwestern brand rich black 50% */
+      --muted: #bbb8b8;      /* Northwestern brand rich black 20% */
+      --accent: #4E2A84;       /* Northwestern Purple */
+      --accent-mid: #836EAA;   
+      --accent-light: #E4E0EE; 
+      --rose: #be123c;
+      --rose-light: #fff1f2;
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 16px;
+      --r-xl: 24px;
+      --shadow-sm: 0 2px 8px rgba(28,25,23,0.03);
+      --shadow-md: 0 8px 30px rgba(28,25,23,0.06);
+      --font-display: 'Poppins', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --border-accent: transparent;
+    }
+
+    /* ─── BASE RESET & SETUP ─── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 40px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    h1, h2, h3, h4, .headline {
+      font-family: var(--font-display), sans-serif;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    /* Interactive click triggers */
+    a, button, .nav-tab-btn, .rsvp-toggle-btn {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ─── SPLIT VIEWPORT ARCHITECTURE (DESKTOP CHAT PERSISTENCE) ─── */
+    .app-viewport-layout {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 1024px) {
+      .app-viewport-layout {
+        grid-template-columns: 1.3fr 0.9fr; /* Content Left, Chat Right side-by-side */
+      }
+      
+      .chat-sticky-pane {
+        position: sticky;
+        top: 110px;
+        height: calc(100vh - 150px);
+      }
+    }
+
+    /* ─── APP SHELL HEADER ─── */
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    /* Logo interactive animation */
+    .brand-logo-n {
+      background: var(--accent);
+      color: #ffffff;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--r-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .brand-lockup:hover .brand-logo-n {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-subtitle {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── NAVIGATION TABS ─── */
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 8px 18px;
+      font-family: var(--font-display), sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .nav-tab-btn:hover {
+      color: var(--ink);
+      background: var(--surface2);
+    }
+
+    .nav-tab-btn.active {
+      color: var(--accent);
+      background: var(--accent-light);
+      border-color: var(--line);
+    }
+
+    /* ─── PERSISTENT CELEBRATORY BIOGRAPHY CARD ─── */
+    .grad-hero-card {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
+      border: 2px solid var(--border-accent);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .grad-hero-caps {
+      position: absolute;
+      right: -10px;
+      top: -15px;
+      font-size: 7.5rem;
+      opacity: 0.06;
+      pointer-events: none;
+      user-select: none;
+      transform: rotate(12deg);
+    }
+
+    .grad-hero-title {
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+      color: var(--accent);
+    }
+
+    .grad-hero-subtitle {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .grad-hero-body {
+      font-size: 0.92rem;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* ─── SLEEK STICKY "WHAT'S NEXT" COUNTDOWN BANNER ─── */
+    .whats-next-banner {
+      background: var(--accent-light);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--r-md);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .whats-next-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .whats-next-tag {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+
+    .whats-next-title {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .whats-next-meta {
+      font-size: 0.8rem;
+      color: var(--ink2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .whats-next-countdown {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 8px 16px;
+      border-radius: var(--r-md);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--accent);
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .whats-next-countdown span {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── EVENT CARDS WITH CONSOLIDATED RSVPs ─── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+
+    .event-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .event-title-area {
+      flex: 1;
+    }
+
+    .event-title {
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    /* Neighborhood Pill label */
+    .neighborhood-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      color: var(--ink2);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+
+    .time-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+
+    .event-location-address {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .event-location-address a {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .event-location-address a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .event-description {
+      font-size: 0.88rem;
+      color: var(--ink2);
+      line-height: 1.6;
+      margin-bottom: 18px;
+      word-wrap: break-word;
+    }
+
+    /* Integrated Card RSVP Footer block */
+    .event-card-rsvp-block {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .rsvp-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .rsvp-header-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--ink2);
+    }
+
+    .rsvp-analytics {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .rsvp-button-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .rsvp-toggle-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink2);
+      padding: 8px 4px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .rsvp-toggle-btn:hover {
+      background: var(--surface2);
+    }
+
+    .rsvp-toggle-btn.active[data-status="going"] {
+      background: var(--accent);
+      color: var(--surface);
+      border-color: var(--accent);
+    }
+
+    .rsvp-toggle-btn.active[data-status="maybe"] {
+      background: var(--accent-mid);
+      color: var(--surface);
+      border-color: var(--accent-mid);
+    }
+
+    .rsvp-toggle-btn.active[data-status="not_going"] {
+      background: var(--muted);
+      color: var(--surface);
+      border-color: var(--muted);
+    }
+
+    /* ─── GROUP CHAT STICKY PANE ─── */
+    .chat-sticky-pane {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-pane-header {
+      background: var(--surface2);
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-pane-header h3 {
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+
+    /* Responsive hidden/show bindings for persistent panes */
+    @media (max-width: 1023px) {
+      .chat-sticky-pane-wrapper {
+        display: none; /* Hide persistent desktop pane on tablet/mobile screens */
+      }
+    }
+
+    /* ─── MESSAGES ENGINE & iMESSAGE INTERFACE ─── */
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .chat-bubble-wrapper {
+      display: flex;
+      flex-direction: column;
+      max-width: 80%;
+    }
+
+    .chat-bubble-wrapper.me {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .chat-bubble-wrapper.other {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .chat-sender {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 2px;
+      padding: 0 4px;
+    }
+
+    .chat-bubble {
+      padding: 10px 14px;
+      border-radius: 18px;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      position: relative;
+    }
+
+    .chat-bubble-wrapper.me .chat-bubble {
+      background: #0B93F6; /* Standard Apple iMessage Blue */
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-bubble-wrapper.other .chat-bubble {
+      background: #E5E5EA; /* Standard Apple iMessage Muted Gray */
+      color: #000000;
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-bubble.sending {
+      opacity: 0.55;
+    }
+
+    .chat-sending-label {
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 2px;
+      font-style: italic;
+    }
+
+    .chat-timestamp {
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 2px;
+      padding: 0 4px;
+    }
+
+    .chat-attachments {
+      border-radius: var(--r-md);
+      overflow: hidden;
+      margin-bottom: 4px;
+      border: 1px solid var(--line);
+      max-width: 240px;
+      cursor: pointer;
+    }
+
+    .chat-attachments img {
+      width: 100%;
+      display: block;
+    }
+
+    /* Emoji Reactions Panel */
+    .reaction-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .reaction-badge {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .reaction-badge.active {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .chat-input-area {
+      padding: 12px 16px;
+      border-top: 1px solid var(--line);
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ─── ANNOUNCEMENTS & COMMENTS FEED ─── */
+    .announcement-card {
+      border-left: 4px solid var(--accent);
+    }
+
+    .announcement-meta-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-bottom: 8px;
+    }
+
+    .announcement-text {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--ink2);
+      margin-bottom: 16px;
+    }
+
+    .comments-wrapper {
+      background: var(--surface2);
+      border-radius: var(--r-md);
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .comment-item {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.85rem;
+    }
+
+    .comment-item:last-child {
+      border-bottom: none;
+    }
+
+    .comment-author {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .comment-date {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-left: 6px;
+    }
+
+    .comment-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* ─── MEDIA WALL GRID ─── */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+    }
+
+    .media-card {
+      aspect-ratio: 1 / 1;
+      position: relative;
+      border-radius: var(--r-md);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface2);
+      cursor: pointer;
+    }
+
+    .media-card img, .media-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media-play-overlay {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(78, 42, 132, 0.9);
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .media-uploader-badge {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+      padding: 12px 8px 6px;
+      color: #fff;
+      font-size: 0.68rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ─── SYSTEM TOASTS ─── */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--ink);
+      color: var(--surface);
+      padding: 12px 24px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: toastIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      pointer-events: auto;
+    }
+
+    @keyframes toastIn {
+      from { transform: translateY(12px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Lightbox modal overlay */
+    .lightbox {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.95);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: 95vw;
+      max-height: 85vh;
+    }
+
+    .lightbox-content img, .lightbox-content video {
+      max-width: 100%;
+      max-height: 85vh;
+      display: block;
+      margin: 0 auto;
+      border-radius: var(--r-sm);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* Dynamic page styling helpers */
+    .tab-page {
+      display: none;
+      animation: tabFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .tab-page.active {
+      display: block;
+    }
+
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Day Timelines */
+    .day-group-header {
+      font-family: var(--font-display), sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--accent);
+      margin: 36px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--line);
+    }
+
+    /* Guest Banner */
+    .identity-banner {
+      background: var(--accent-light);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    /* Media Queue indicator */
+    .media-queue-badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Admin components */
+    .admin-controls-wrapper {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .admin-badge {
+      background: #1e1b4b;
+      color: #c7d2fe;
+      padding: 4px 10px;
+      border-radius: var(--r-sm);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .offline-indicator {
+      background: var(--muted);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: var(--r-sm);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    /* Modals configuration */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(28, 25, 23, 0.4);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      width: 100%;
+      max-width: 500px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      animation: modalSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes modalSlideIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 24px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--line);
+      background: var(--surface2);
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    /* Common Fields */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 10px 14px;
+      color: var(--ink);
+    }
+
+    .form-control:focus {
+      outline: 2px solid var(--accent-mid);
+    }
+
+    /* Generic Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink2);
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--surface2);
+      border-color: var(--muted);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-mid);
+      border-color: var(--accent-mid);
+    }
+
+    .btn.sm {
+      padding: 6px 14px;
+      font-size: 0.78rem;
+    }
+
+    /* Custom Category Emoji Picker */
+    .emoji-picker-container {
+      position: fixed;
+      bottom: 80px;
+      right: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-md);
+      width: 280px;
+      height: 320px;
+      display: none;
+      flex-direction: column;
+      z-index: 1000;
+    }
+
+    .emoji-picker-container.active {
+      display: flex;
+    }
+
+    .emoji-picker-header {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface2);
+    }
+
+    .emoji-search-bar {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      font-size: 0.82rem;
+    }
+
+    .emoji-grid-viewport {
+      flex: 1;
+      padding: 12px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    .emoji-btn {
+      font-size: 1.25rem;
+      cursor: pointer;
+      text-align: center;
+      border-radius: var(--r-sm);
+      transition: background 0.1s;
+    }
+
+    .emoji-btn:hover {
+      background: var(--surface2);
+    }
+
+    .upload-zone {
+      background: var(--surface);
+      border: 2px dashed var(--line);
+      border-radius: var(--r-lg);
+      padding: 32px 16px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 24px;
+    }
+
+    .upload-zone:hover {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    /* Footer styling */
+    .footer-credit {
+      text-align: center;
+      padding: 48px 16px 24px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      border-top: 1px solid var(--line);
+      margin-top: 48px;
+    }
+
+    /* Completion celebration banner overrides to match previous structure exactly */
+    #confetti-canvas {
+      position: fixed; 
+      top: 0; left: 0; 
+      width: 100%; height: 100%;
+      pointer-events: none; 
+      z-index: 9999;
+    }
+    
+    #celebration-banner {
+      position: fixed; 
+      top: 0; left: 50%; 
+      transform: translateX(-50%) translateY(-110%);
+      z-index: 10000; 
+      pointer-events: none;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-mid) 60%, var(--accent-light) 100%);
+      color: #fff; 
+      border-radius: 0 0 var(--r-xl) var(--r-xl);
+      padding: 18px 40px 20px; 
+      text-align: center;
+      box-shadow: 0 8px 40px rgba(78,42,132,.35), 0 2px 8px rgba(0,0,0,.15);
+      transition: transform .45s cubic-bezier(.34,1.56,.64,1);
+      min-width: 320px; 
+      max-width: 90vw;
+    }
+    
+    #celebration-banner.show { 
+      transform: translateX(-50%) translateY(0); 
+    }
+    
+    #celebration-banner.hide { 
+      transform: translateX(-50%) translateY(-110%); 
+      transition: transform .35s ease-in; 
+    }
+    
+    #celebration-banner .banner-title {
+      font-size: 1.2rem; 
+      font-weight: 800; 
+      letter-spacing: -.01em; 
+      margin: 0 0 4px; 
+      color: #fff;
+    }
+    
+    #celebration-banner .banner-sub {
+      font-size: .82rem; 
+      font-weight: 500; 
+      opacity: .85; 
+      margin: 0;
+      color: #fff;
+    }
+
+    @keyframes pulseAlert {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.1); opacity: 0.7; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky App Header -->
+  <header class="app-header">
+    <div class="header-container">
+      
+      <!-- Brand lockup row -->
+      <div class="brand-row">
+        <div class="brand-lockup">
+          <div class="brand-logo-n" onclick="triggerManualCelebration()">N</div>
+          <div class="brand-text">
+            <span class="brand-title">Northwestern Graduation</span>
+            <span class="brand-subtitle">Francis Roberts Weekend · Class of '26</span>
+          </div>
+        </div>
+        
+        <!-- Status indicator for admin / connectivity -->
+        <div id="systemBadgeGroup" style="display: flex; align-items: center; gap: 8px;">
+          <div id="offlineIndicator" class="offline-indicator" style="display: none;">Offline</div>
+          <div id="adminBadge" class="admin-badge" style="display: none;">Admin Mode</div>
+        </div>
+      </div>
+
+      <!-- Navigation tabs -->
+      <nav class="nav-tabs" aria-label="App Navigation">
+        <button class="nav-tab-btn active" data-tab="schedule">📅 Schedule</button>
+        <button class="nav-tab-btn" data-tab="announcements">📢 Announcements</button>
+        <button class="nav-tab-btn" data-tab="photos">📸 Photos</button>
+        <button class="nav-tab-btn mobile-tab-only" data-tab="chat" style="display: none;">💬 Group Chat</button>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- Split Desktop Layout System -->
+  <div class="app-viewport-layout">
+    
+    <!-- Left Pane: Tab Navigation Content -->
+    <div class="content-tab-pane">
+
+      <!-- Personalized Celebration Hero Banner -->
+      <div class="grad-hero-card">
+        <div class="grad-hero-caps">🎓</div>
+        <h2 class="grad-hero-title">Hey Family & Friends! 🎉</h2>
+        <div class="grad-hero-subtitle">Francis Roberts MSC Graduation Celebration</div>
+        <p class="grad-hero-body">
+          Welcome to my graduation weekend! It's been a hell of a year and I am absolutely thrilled to have you here to celebrate with me as I receive my Master of Science in Communication (MSC) degree from Northwestern University. This weekend is a celebration of your support, love, and guidance, and I can't wait to share these memories with you! Use this app to view the live schedule, RSVP, upload photos, and chat in real-time.
+        </p>
+        
+        <!-- Manual Fun Celebration Launcher Trigger -->
+        <div style="margin-top: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <button class="btn sm primary" style="box-shadow: var(--shadow-sm);" onclick="triggerManualCelebration()">
+            🎉 Launch Graduation Rockets
+          </button>
+          <button id="btnAudioStop" class="btn sm" style="display: none; border-color: var(--rose);" onclick="stopCelebrationAudio()">
+            ⏹️ Stop sound
+          </button>
+        </div>
+      </div>
+
+      <!-- Guest setup identity banner if not registered -->
+      <div id="identityBanner" class="identity-banner" style="display: none;">
+        <div>
+          <strong>Who is joining us?</strong> Set your name to chat, comment, and RSVP.
+        </div>
+        <button class="btn sm primary" onclick="showIdentityModal()">Set Name</button>
+      </div>
+
+      <!-- Active media sequential queue indicator -->
+      <div id="mediaQueueBadge" class="media-queue-badge">
+        <svg style="width: 14px; height: 14px; fill: currentColor;" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        <span id="mediaQueueText">Uploading media...</span>
+      </div>
+
+      <!-- Sticky Timezone-accurate Countdown Banner -->
+      <div id="whatsNextBanner" class="whats-next-banner" style="display: none;">
+        <div class="whats-next-content">
+          <span class="whats-next-tag">Next Event</span>
+          <h3 id="whatsNextTitle" class="whats-next-title">Loading next event...</h3>
+          <div class="whats-next-meta">
+            <span id="whatsNextTime">---</span> · 
+            <a id="whatsNextMapLink" class="btn-map" href="#" target="_blank" style="font-size: 0.72rem; padding: 2px 10px;">Directions</a>
+          </div>
+        </div>
+        <div id="whatsNextCountdown" class="whats-next-countdown">
+          <span id="countdownValue">--:--</span>
+          <span>Until</span>
+        </div>
+      </div>
+
+      <!-- Admin configuration access triggers -->
+      <div class="admin-controls-wrapper">
+        <button id="btnAdminAccess" class="btn sm" onclick="showAdminGateModal()">Admin Panel</button>
+        <button id="btnAdminLogout" class="btn sm" style="display: none; background: var(--rose-light); color: var(--rose); margin-left: 8px;" onclick="handleAdminLogout()">Exit Admin Mode</button>
+      </div>
+
+
+      <!-- ─── TAB PAGE: SCHEDULE ─── -->
+      <section id="page-schedule" class="tab-page active">
+        <div class="admin-only" style="display: none; margin-bottom: 16px;">
+          <button class="btn primary btn-icon" onclick="showAddEventModal()">
+            <span style="font-size: 1.25rem;">+</span> Add Weekend Event
+          </button>
+        </div>
+        <div id="scheduleTimeline">
+          <!-- Event groups sorted by day will render here programmatically -->
+          <p style="text-align: center; color: var(--muted); padding: 40px 0;">Loading graduation schedule...</p>
+        </div>
+      </section>
+
+
+      <!-- ─── TAB PAGE: ANNOUNCEMENTS ─── -->
+      <section id="page-announcements" class="tab-page">
+        <div class="admin-only" style="display: none; margin-bottom: 20px;">
+          <div class="card" style="border: 2px solid var(--accent-mid);">
+            <h3 style="margin-bottom: 12px; color: var(--accent);">Create Announcement</h3>
+            <div class="form-group">
+              <textarea id="txtNewAnnouncement" class="form-control" rows="3" placeholder="Broadcast a new status update to all guests..."></textarea>
+            </div>
+            <button class="btn primary" onclick="submitAnnouncement()">Post Announcement</button>
+          </div>
+        </div>
+        <div id="announcementsFeed">
+          <!-- Reverse chronological announcements will render here -->
+          <p style="text-align: center; color: var(--muted); padding: 40px 0;">Loading latest news...</p>
+        </div>
+      </section>
+
+
+      <!-- ─── TAB PAGE: PHOTO / VIDEO WALL ─── -->
+      <section id="page-photos" class="tab-page">
+        <div class="upload-zone" onclick="triggerMediaInput()">
+          <svg style="width: 32px; height: 32px; color: var(--accent); margin-bottom: 8px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v15"/></svg>
+          <p style="font-weight: 700; color: var(--accent);">Share Photos & Videos</p>
+          <p style="font-size: 0.78rem; color: var(--muted); margin-top: 4px;">Tap here to upload memories from your device</p>
+          <input type="file" id="mediaFileInput" multiple accept="image/*,video/*" style="display: none;" onchange="handleMediaSelection(event)"/>
+        </div>
+        <div id="mediaGrid" class="media-grid">
+          <!-- Grid thumbnails loaded asynchronously -->
+        </div>
+      </section>
+
+      <!-- ─── TAB PAGE: GROUP CHAT (MOBILE SHIFT VIEW) ─── -->
+      <section id="page-chat" class="tab-page">
+        <!-- Renders Chat container dynamically on mobile tabs -->
+        <div id="mobileChatContainerPlaceholder"></div>
+      </section>
+
+    </div>
+
+    <!-- Right Pane: Desktop Persistent Group Chat -->
+    <div class="chat-sticky-pane-wrapper">
+      <div class="chat-sticky-pane" id="desktopChatPane">
+        <div class="chat-pane-header">
+          <h3>💬 Group Chat</h3>
+          <span style="font-size: 0.72rem; font-weight: 700; color: var(--muted);">Family & Friends</span>
+        </div>
+        <!-- Persistent Desktop Chat Area -->
+        <div id="desktopChatContainer" class="chat-container" style="border: none; flex: 1; height: 100%;">
+          <!-- Programmatic Bindings -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer with branding block -->
+  <footer class="footer-credit">
+    <div style="font-size: 1.1rem; font-weight: 800; color: var(--accent); margin-bottom: 4px;">Northwestern University</div>
+    <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 12px;">MSC Program · Class of 2026</div>
+    <p>Designed with care for family & friends. All rights reserved.</p>
+  </footer>
+
+
+  <!-- ─── MODAL: IDENTITY INITIAL SETUP ─── -->
+  <div id="modalIdentity" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="headline" style="color: var(--accent);">Welcome Guest!</h3>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 16px;">Please introduce yourself to start participating in Francis's graduation events, RSVP, comments, and real-time chat.</p>
+        <div class="form-group">
+          <label for="inputGuestName">Your Full Name</label>
+          <input type="text" id="inputGuestName" class="form-control" placeholder="e.g. Grandma Roberts or Aunt Sarah"/>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn primary" onclick="submitGuestIdentity()">Continue</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ─── MODAL: ADMIN ACCESS GATE ─── -->
+  <div id="modalAdminGate" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="headline" style="color: var(--accent);">Admin Sign-In</h3>
+        <button onclick="closeModal('modalAdminGate')" style="background:none; border:none; font-size: 1.5rem; cursor:pointer;">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 16px;">This dashboard is gated. Enter the administrative passcode and account credentials to manage the event timeline.</p>
+        <div class="form-group">
+          <label for="adminPasscode">Passcode</label>
+          <input type="password" id="adminPasscode" class="form-control" placeholder="Passcode (msc2026)"/>
+        </div>
+        <div class="form-group">
+          <label for="adminEmail">Email Address</label>
+          <input type="email" id="adminEmail" class="form-control" placeholder="your-email@u.northwestern.edu"/>
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" class="form-control" placeholder="••••••••"/>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('modalAdminGate')">Cancel</button>
+        <button class="btn primary" onclick="handleAdminLogin()">Verify & Login</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ─── MODAL: ADD / EDIT EVENTS ─── -->
+  <div id="modalAddEvent" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="eventModalTitle" class="headline" style="color: var(--accent);">Create Event</h3>
+        <button onclick="closeModal('modalAddEvent')" style="background:none; border:none; font-size: 1.5rem; cursor:pointer;">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editEventId"/>
+        <div class="form-group">
+          <label for="eventTitle">Event Title</label>
+          <input type="text" id="eventTitle" class="form-control" placeholder="e.g. Dinner celebration at RPM Italian"/>
+        </div>
+        <div class="form-group">
+          <label for="eventDate">Date</label>
+          <input type="date" id="eventDate" class="form-control" min="2026-07-24" max="2026-07-28"/>
+        </div>
+        <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div>
+            <label for="eventStartTime">Start Time</label>
+            <input type="time" id="eventStartTime" class="form-control"/>
+          </div>
+          <div>
+            <label for="eventEndTime">End Time</label>
+            <input type="time" id="eventEndTime" class="form-control"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="eventLocation">Location Address</label>
+          <input type="text" id="eventLocation" class="form-control" placeholder="Full address for map links"/>
+        </div>
+        <div class="form-group">
+          <label for="eventDescription">Description (Guest-facing)</label>
+          <textarea id="eventDescription" class="form-control" rows="3" placeholder="A brief explanation of instructions, attire etc."></textarea>
+        </div>
+        <div style="display: flex; gap: 20px; margin-top: 10px;">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight:600; cursor:pointer;">
+            <input type="checkbox" id="eventRsvpEnabled" checked style="width: 16px; height: 16px; accent-color: var(--accent);"/> Enable RSVPs
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight:600; cursor:pointer;">
+            <input type="checkbox" id="eventCommentsEnabled" checked style="width: 16px; height: 16px; accent-color: var(--accent);"/> Enable Event Comments
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content: space-between;">
+        <button id="btnDeleteEvent" class="btn" style="background: var(--rose-light); color: var(--rose); border-color: var(--rose-light); display: none;" onclick="deleteEvent()">Delete Event</button>
+        <div style="display: flex; gap: 10px; margin-left: auto;">
+          <button class="btn" onclick="closeModal('modalAddEvent')">Cancel</button>
+          <button class="btn primary" onclick="submitEventForm()">Save Event</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ─── MODAL: EVENT DETAIL OVERVIEW / GUEST COMMENTS ─── -->
+  <div id="modalEventDetail" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="detailEventTitle" class="headline" style="color: var(--accent);">Event Details</h3>
+        <button onclick="closeModal('modalEventDetail')" style="background:none; border:none; font-size: 1.5rem; cursor:pointer;">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="detailEventDesc" style="font-size: 0.92rem; margin-bottom: 12px; line-height: 1.5;">---</p>
+        <p id="detailEventLoc" style="font-size: 0.85rem; font-weight:700; color: var(--ink2); margin-bottom: 16px;">🗺️ Address</p>
+
+        <!-- Dynamic Event Comment Thread -->
+        <div id="eventCommentsArea" style="display: none; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px;">
+          <h4 style="margin-bottom: 8px; color: var(--accent); font-size: 0.85rem;">Guest Discussion</h4>
+          <div id="eventCommentsList" style="max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;">
+            <!-- Dynamically populated comment strings -->
+          </div>
+          <div class="comment-input-row">
+            <input type="text" id="inputEventComment" class="form-control sm" placeholder="Add a comment to this event..."/>
+            <button class="btn primary sm" id="btnSubmitEventComment">Post</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ─── MODAL: EMOJI KEYBOARD SELECTOR (FULL KEYBOARD) ─── -->
+  <div id="modalEmojiPicker" class="modal-overlay" onclick="closeModal('modalEmojiPicker')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="headline" style="font-size: 1rem; color: var(--accent);">Choose Any Emoji</h3>
+        <button onclick="closeModal('modalEmojiPicker')" style="background:none; border:none; font-size: 1.5rem; cursor:pointer;">&times;</button>
+      </div>
+      <div class="emoji-picker-header">
+        <input type="text" id="emojiSearchField" class="emoji-search-bar" placeholder="Search emojis... (e.g. smile, heart, grad)" oninput="filterEmojiGrid()"/>
+      </div>
+      <div id="emojiPickerGrid" class="emoji-grid-viewport">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ─── SYSTEM TOAST CONTAINER ─── -->
+  <div id="toastContainer" class="toast-container"></div>
+
+
+  <!-- ─── MEDIA WALL LIGHTBOX ─── -->
+  <div id="mediaLightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <!-- Full resolution content load -->
+    </div>
+  </div>
+
+
+  <!-- ─── RSVP CELEBRATION FLOATING LAYOUT ─── -->
+  <div id="rsvp-celebration-banner">
+    <p id="celebrationBannerTitle" class="banner-title">You're in! 🎉</p>
+    <p id="celebrationBannerSub" class="banner-sub">See you at RPC Italian</p>
+  </div>
+  <canvas id="rsvp-confetti-canvas"></canvas>
+
+  <!-- Complete overlay layout wrapper for previous completion animation compatibility -->
+  <div id="celebration-banner" class="hide" aria-live="polite" aria-atomic="true">
+    <p class="banner-title">Going to Celebration! 🎉</p>
+    <p class="banner-sub">Francis Roberts MSC Commencement 2026</p>
+  </div>
+  <canvas id="confetti-canvas"></canvas>
+
+
+  <!-- ─── SUPABASE CDN LIBRARY ─── -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- ─── CORE SCRIPT LOGIC ─── -->
+  <script>
+    // System tokens mapping
+    const SUPABASE_URL = "https://xjzjsxuksvledxjsyoar.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_PCHSfdghT7NEK-OmDqss1w_F9jhQe-q";
+    const ADMIN_PASSCODE = "msc2026";
+    const ADMIN_UID = "54ba9f13-0964-4c43-83c2-c3b9c7830db9";
+
+    // Global application variables
+    let supabaseClient;
+    let currentUserSession = null;
+    let guestName = localStorage.getItem("guest_name") || "";
+    let localUserId = localStorage.getItem("local_user_id") || "";
+    let isAdmin = false;
+    let pollingInterval = null;
+
+    // Database state caches
+    let cachedEvents = [];
+    let cachedRsvps = [];
+    let cachedAnnouncements = [];
+    let cachedComments = [];
+    let cachedMedia = [];
+    let cachedMessages = [];
+    let cachedReactions = [];
+
+    // Category / Keyword Mappings for client-side display elements without changing database tables
+    function getEventMetadata(title) {
+      const lower = title.toLowerCase();
+      if (lower.includes("check-in") || lower.includes("thewit")) {
+        return { neighborhood: "Loop", website: "https://thewithotel.com" };
+      }
+      if (lower.includes("welcome") || lower.includes("tree house")) {
+        return { neighborhood: "River North", website: "https://www.treehousechicago.com" };
+      }
+      if (lower.includes("boat") || lower.includes("beach")) {
+        return { neighborhood: "Streeterville", website: "https://www.chicagoscene.com" };
+      }
+      if (lower.includes("fiesta") || lower.includes("pizzeria")) {
+        return { neighborhood: "Kenwood", website: "https://italianfiestapizzeria.com" };
+      }
+      if (lower.includes("five") || lower.includes("dime") || lower.includes("leadership")) {
+        return { neighborhood: "Evanston", website: "https://www.fiveanddimeevanston.com" };
+      }
+      if (lower.includes("obama") || lower.includes("presidential")) {
+        return { neighborhood: "Jackson Park", website: "https://www.obama.org/opc" };
+      }
+      if (lower.includes("winery") || lower.includes("bronzeville")) {
+        return { neighborhood: "Bronzeville", website: "https://bronzevillewinery.com" };
+      }
+      if (lower.includes("convocation") || lower.includes("commencement") || lower.includes("cahn")) {
+        return { neighborhood: "Evanston (Campus)", website: "https://www.communication.northwestern.edu" };
+      }
+      if (lower.includes("reception") || lower.includes("parkes")) {
+        return { neighborhood: "Evanston (Campus)", website: "https://www.northwestern.edu" };
+      }
+      if (lower.includes("downtime") || lower.includes("reset")) {
+        return { neighborhood: "Chicago", website: "" };
+      }
+      if (lower.includes("rpm") || lower.includes("italian")) {
+        return { neighborhood: "River North", website: "https://www.rpmrestaurants.com/rpm-italian-chicago" };
+      }
+      if (lower.includes("batter") || lower.includes("berries") || lower.includes("farewell")) {
+        return { neighborhood: "Lincoln Park", website: "https://batterandberries.com" };
+      }
+      return { neighborhood: "Chicago", website: "" };
+    }
+
+    // Comprehensive Categorized Keyboard Emojis
+    const ALL_EMOJIS = [
+      // Smileys
+      "😀","😃","😄","😁","😆","😅","😂","🤣","😊","😇","🙂","🙃","😉","😌","😍","🥰","😘","😋","😛","😜","🤪","😎","🤩","🥳","😏","😌","😭","🥺","😤","😡","🤬","🤯","🥵","🥶","😱","🤔","🤫","🤐","😴","😈","💀","👻","💩","👽","👾","🤖","💋","❤️","💖","🔥","✨","🌟","⭐","💥","⚡",
+      // Hands
+      "👍","👎","✊","👊","🤛","🤜","🤞","✌️","🤟","🤘","👌","🤌","🤏","👈","👉","👆","👇","☝️","✋","🤚","👋","💪","🙏","🙌","👏","🤝","👑","🎓",
+      // Celebration & Drinks
+      "🎉","🎊","🎈","🎂","🍰","🧁","🥧","🍺","🍻","🥂","🍾","🍷","🍸","🍹","🥃","🧉","☕","🍵","🍽️","🍴","🍕","🍔","🍟","🌮","🍣","🍩","🍪","🍿","🍫",
+      // Travel & Location
+      "📍","🚗","🚕","🚙","🚌","🏎️","🚲","🛵","🛥️","🚢","✈️","🗺️","🌐","🏙️","🌃","🏖️","☀️","🏫","🏨"
+    ];
+
+    // Search query map
+    const EMOJI_NAMES = {
+      "😀":"smiley happy grin","😃":"smiley happy grin","😄":"smiley happy grin","😁":"smiley happy grin","😆":"smiley happy grin","😅":"smiley sweat happy","😂":"laugh cry joy laugh","🤣":"laugh rolling floor","😊":"smiley smile happy blush","😇":"angel innocent holy","🙂":"smile light","🙃":"upset reversed silly","😉":"wink eye","😌":"relieved content","😍":"love heart eyes","🥰":"hearts happy cute blush","😘":"kiss blow love","😋":"delicious yum tasty","😛":"tongue silly","😜":"tongue wink silly","🤪":"crazy wild silly","😎":"cool shades sleek","🤩":"star eyes impressed","🥳":"party celeb blowout","😏":"smirk sly","😭":"cry tear sob devastated","🥺":"please beg cute eyes","😤":"steam angry look","😡":"mad angry red","🤬":"swear curse angry","🤯":"mind blown shock","🥵":"hot sweat summer","🥶":"cold ice freeze","😱":"scream terror shock","🤔":"think query curious","🤫":"shh quiet silent","🤐":"zip mouth quiet","😴":"sleep tired zzz","😈":"devil horns","💀":"skull dead","👻":"ghost spooky","💩":"poop","👽":"alien","👾":"retro game monster","🤖":"robot machine","💋":"kiss lipstick","❤️":"heart red love","💖":"sparkle heart shine","🔥":"fire hot lit ablaze","✨":"sparkles magic shine","🌟":"star glowing shine","⭐":"star flat","💥":"explode crash boom","⚡":"lightning storm zap energy",
+      "👍":"thumbs up yes ok","👎":"thumbs down no","✊":"fist power","👊":"punch strike","🤛":"fist left","🤜":"fist right","🤞":"fingers crossed luck","✌️":"peace victory win","🤟":"love hand gesture","🤘":"horns rock on","👌":"ok standard good","🤌":"italian query gesture","🤏":"pinch tiny small","👈":"point left","👉":"point right","👆":"point up","👇":"point down","☝️":"point index","✋":"hand stop wave","🤚":"back hand wave","👋":"wave hello goodbye","💪":"muscle power strong","🙏":"pray please thanks appreciation","🙌":"hands raise celebrate praise","👏":"applause clipboard congrats","🤝":"handshake deal partners","👑":"king crown gold leader","🎓":"graduation cap degree student scholar university college",
+      "🎉":"party celebrate popper","🎊":"party ball celebrate","🎈":"balloon party float","🎂":"cake birthday celebrate","🍰":"cake slice bakery","🧁":"cupcake pastry","🥧":"pie tart","🍺":"beer mug gold","🍻":"beers toast clink","🥂":"cheers champagne celebrate toast","🍾":"champagne bottle pop celebrate","🍷":"wine glass red","🍸":"cocktail drink","🍹":"tropical cocktail drink","🥃":"whiskey glass liquor","🧉":"mate drink","☕":"coffee tea warm","🍵":"tea match cup","🍽️":"dinner plate fork","🍴":"fork knife dining","🍕":"pizza slice cheese","🍔":"burger fast food","🍟":"fries fast food","🌮":"taco mexican","🍣":"sushi japanese","🍩":"donut sweet pastry","🍪":"cookie chocolate","🍿":"popcorn cinema snack","🍫":"chocolate bar candy",
+      "📍":"pin map location point","🚗":"car auto drive","🚕":"taxi cab yellow","🚙":"suv car auto","🚌":"bus shuttle","🏎️":"racecar formula speed fast velocity","🚲":"bicycle cycle bike","🛵":"scooter motor","🛥️":"boat yacht motorboat scenic","🚢":"ship cruise cargo","✈️":"airplane fly flight","🗺️":"map travel directions","🌐":"world global internet web site","🏙️":"city skyline view","🌃":"night city skyline","🏖️":"beach sand vacation summer","☀️":"sun sunny bright","🏫":"school university study campus class","🏨":"hotel stay checkin lobby"
+    };
+
+    // Offline IndexedDB configuration
+    let dbInstanceGlobal;
+    const DB_NAME = "GraduationOfflineDB";
+    const DB_VERSION = 1;
+
+    // Initial Database Configuration
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+    request.onerror = (e) => console.error("Database offline storage init error", e);
+    request.onupgradeneeded = (e) => {
+      const dbInstance = e.target.result;
+      if (!dbInstance.objectStoreNames.contains("offline_messages")) {
+        dbInstance.createObjectStore("offline_messages", { keyPath: "localId" });
+      }
+      if (!dbInstance.objectStoreNames.contains("offline_media")) {
+        dbInstance.createObjectStore("offline_media", { keyPath: "localId" });
+      }
+    };
+    request.onsuccess = (e) => {
+      dbInstanceGlobal = e.target.result;
+      console.log("IndexedDB online state ready for storage.");
+      processOfflineQueue();
+    };
+
+    // ─── HIGH-FIDELITY GRADUATION ARPEGGIO FANFARE (15-20 SECONDS) ───
+    let activeAudioNodes = [];
+    let audioContextInstance = null;
+
+    function playCelebrationSound() {
+      try {
+        // Stop any currently playing audio nodes first
+        stopCelebrationAudio();
+
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioContextInstance = new AudioContext();
+        const now = audioContextInstance.currentTime;
+        
+        // Staggered majestic arpeggio chord changes (C major, F major, G major, C major)
+        const midiNotes = [
+          // Bar 1: C Major (C4 - E4 - G4 - C5) chimes & bells
+          60, 64, 67, 72, 76, 79, 84,
+          // Bar 2: F Major (F4 - A4 - C5 - F5)
+          65, 69, 72, 77, 81, 84, 89,
+          // Bar 3: G Major (G4 - B4 - D5 - G5)
+          67, 71, 74, 79, 83, 86, 91,
+          // Bar 4: Grand Resolution C Major (C4 - E4 - G4 - C5 - E5 - G5 - C6)
+          72, 76, 79, 84, 88, 91, 96, 100, 103, 108
+        ];
+        
+        // Display stop audio button
+        document.getElementById("btnAudioStop").style.display = "inline-flex";
+
+        // Generate shimmering chapel-style chimes
+        midiNotes.forEach((midi, index) => {
+          const freq = 440 * Math.pow(2, (midi - 69) / 12);
+          const time = now + (index * 0.16); // beautifully spaced arpeggios
+          
+          const osc1 = audioContextInstance.createOscillator();
+          const osc2 = audioContextInstance.createOscillator();
+          const gainNode = audioContextInstance.createGain();
+          const filter = audioContextInstance.createBiquadFilter();
+          
+          osc1.type = "sine";
+          osc2.type = "triangle"; // detuned for acoustic chime resonance
+          
+          osc1.frequency.setValueAtTime(freq, time);
+          osc2.frequency.setValueAtTime(freq * 1.003, time);
+          
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(2000, time);
+          filter.frequency.exponentialRampToValueAtTime(350, time + 2.5);
+          
+          // Shimmer attack & long cathedral chime decay
+          gainNode.gain.setValueAtTime(0.001, time);
+          gainNode.gain.linearRampToValueAtTime(0.08, time + 0.04);
+          gainNode.gain.exponentialRampToValueAtTime(0.001, time + 4.0);
+          
+          osc1.connect(filter);
+          osc2.connect(filter);
+          filter.connect(gainNode);
+          gainNode.connect(audioContextInstance.destination);
+          
+          osc1.start(time);
+          osc1.stop(time + 4.2);
+          osc2.start(time);
+          osc2.stop(time + 4.2);
+
+          activeAudioNodes.push(osc1, osc2);
+        });
+        
+        // Base backing pipe-organ organ chord progression (sustained)
+        const organChords = [
+          { timeStart: 0, timeEnd: 3, notes: [48, 52, 55, 60] },     // C Major
+          { timeStart: 3, timeEnd: 6, notes: [41, 45, 48, 53] },     // F Major
+          { timeStart: 6, timeEnd: 9, notes: [43, 47, 50, 55] },     // G Major
+          { timeStart: 9, timeEnd: 20, notes: [36, 48, 52, 55, 60] }  // Low resolving C Major pedal points
+        ];
+
+        organChords.forEach(chord => {
+          chord.notes.forEach(midi => {
+            const freq = 440 * Math.pow(2, (midi - 69) / 12);
+            
+            const osc = audioContextInstance.createOscillator();
+            const gain = audioContextInstance.createGain();
+            const start = now + chord.timeStart;
+            const end = now + chord.timeEnd;
+            
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, start);
+            
+            // smooth volume swells matching church pipes
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(0.03, start + 0.8);
+            gain.gain.setValueAtTime(0.03, end - 0.4);
+            gain.gain.exponentialRampToValueAtTime(0.001, end);
+            
+            osc.connect(gain);
+            gain.connect(audioContextInstance.destination);
+            
+            osc.start(start);
+            osc.stop(end);
+            
+            activeAudioNodes.push(osc);
+          });
+        });
+
+        // Auto-hide the stop button after progression ends
+        setTimeout(() => {
+          const stopBtn = document.getElementById("btnAudioStop");
+          if (stopBtn) stopBtn.style.display = "none";
+        }, 20000);
+
+      } catch (err) {
+        console.warn("Audio Context setup prevented by browser safety restrictions:", err);
+      }
+    }
+
+    function stopCelebrationAudio() {
+      // Cleanly stops and terminates all active synthesized nodes immediately
+      activeAudioNodes.forEach(node => {
+        try {
+          node.stop();
+          node.disconnect();
+        } catch (e) {}
+      });
+      activeAudioNodes = [];
+      
+      if (audioContextInstance) {
+        try {
+          audioContextInstance.close();
+        } catch (e) {}
+        audioContextInstance = null;
+      }
+      
+      const stopBtn = document.getElementById("btnAudioStop");
+      if (stopBtn) stopBtn.style.display = "none";
+      showToast("Audio muted.");
+    }
+
+    // Setup responsive layouts
+    function configureResponsiveChatLayout() {
+      const isDesktop = window.innerWidth >= 1024;
+      const desktopContainer = document.getElementById("desktopChatContainer");
+      const mobilePlaceholder = document.getElementById("mobileChatContainerPlaceholder");
+      const chatTabButton = document.querySelector(".nav-tab-btn.mobile-tab-only");
+      
+      const chatWrapperHTML = `
+        <div id="sharedChatViewport" class="chat-container">
+          <div id="chatMessages" class="chat-messages"></div>
+          <div class="chat-input-area">
+            <button class="btn sm" style="padding: 10px; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; flex-shrink:0;" onclick="triggerChatAttachment()" title="Attach photo">
+              <svg style="width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </button>
+            <input type="file" id="chatAttachmentInput" accept="image/*" style="display: none;" onchange="handleChatAttachment(event)"/>
+            <input type="text" id="chatTextInput" class="form-control" style="border-radius: 99px;" placeholder="Message family & friends..." onkeydown="if(event.key === 'Enter') sendChatMessage()"/>
+            <button class="btn primary" style="padding: 10px; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; flex-shrink:0;" onclick="sendChatMessage()">
+              <svg style="width: 16px; height: 16px; transform: rotate(45deg); margin-right: 2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+      `;
+
+      if (isDesktop) {
+        // Desktop pane persistent display bindings
+        if (!desktopContainer.querySelector("#sharedChatViewport")) {
+          mobilePlaceholder.innerHTML = "";
+          desktopContainer.innerHTML = chatWrapperHTML;
+          chatTabButton.style.display = "none";
+          
+          // Switch active tab if user was on Chat page previously on desktop resize
+          const activeTabBtn = document.querySelector(".nav-tab-btn.active");
+          if (activeTabBtn && activeTabBtn.dataset.tab === "chat") {
+            const scheduleBtn = document.querySelector(".nav-tab-btn[data-tab='schedule']");
+            if (scheduleBtn) scheduleBtn.click();
+          }
+          renderChatMessagesLayout();
+        }
+      } else {
+        // Mobile screen layout configurations
+        if (!mobilePlaceholder.querySelector("#sharedChatViewport")) {
+          desktopContainer.innerHTML = "";
+          mobilePlaceholder.innerHTML = chatWrapperHTML;
+          chatTabButton.style.display = "inline-block";
+          renderChatMessagesLayout();
+        }
+      }
+    }
+
+    // Attach responsive checks
+    window.addEventListener("resize", configureResponsiveChatLayout);
+    window.addEventListener("load", configureResponsiveChatLayout);
+
+    // Initial static schedules
+    const SEED_EVENTS = [
+      { id: "evt_checkin", title: "Francis Hotel Check-In", event_date: "2026-07-24", start_time: "18:00:00", end_time: null, location: "theWit Chicago, 201 N State St, Chicago, IL 60601", description: "Welcome to the center of Chicago! Check into your luxurious room at theWit Hotel starting at 6:00 PM, drop off your luggage, and take a moment to refresh after your travels. This vibrant downtown spot will serve as our comfortable primary landing base for the celebration weekend.", rsvp_enabled: false, comments_enabled: false, sort_order: 1 },
+      { id: "evt_drinks", title: "Casual Welcome Drinks", event_date: "2026-07-24", start_time: "20:30:00", end_time: "22:30:00", location: "Tree House Chicago, 149 W Kinzie St, Chicago, IL 60654", description: "Let's kick off the celebratory weekend together with some light refreshments! Join us at the energetic Tree House Chicago in River North for casual welcome drinks, delicious bites, and long-awaited catchups. It is the perfect opportunity for friends and family to mingle in a relaxed, beautifully styled setting.", rsvp_enabled: true, comments_enabled: true, sort_order: 2 },
+      { id: "evt_boat", title: "Chicago Scene Boat Party 2026", event_date: "2026-07-25", start_time: "12:00:00", end_time: "18:00:00", location: "Ohio Street Beach, 600 N Lake Shore Dr, Chicago, IL 60611", description: "Get ready to experience the legendary Chicago skyline right from the water! We will gather at Ohio Street Beach before boarding our scenic group charter for an unforgettable afternoon of lake waves, bright sunshine, and great music. Please dress comfortably for warm summer weather on the deck and bring your favorite sunglasses.", rsvp_enabled: true, comments_enabled: true, sort_order: 3 },
+      { id: "evt_pizza", title: "Dinner at Italian Fiesta Pizzeria", event_date: "2026-07-25", start_time: "19:30:00", end_time: "21:30:00", location: "1306 E 47th St, Chicago, IL 60653", description: "Indulge in an authentic taste of Chicago's famous culinary history! We are heading to the historic Kenwood neighborhood to share legendary thin-crust and deep-dish pizzas in a warm, welcoming setting. This local favorite has been a beloved staple for decades, promising a rich, delicious meal for the entire group.", rsvp_enabled: true, comments_enabled: true, sort_order: 4 },
+      { id: "evt_lunch", title: "MSC Leadership Celebration Lunch", event_date: "2026-07-26", start_time: "12:00:00", end_time: "14:30:00", location: "Five & Dime, 1026 Davis St, Evanston, IL 60201", description: "Celebrate academic milestone excellence with a beautiful view! We will gather at Evanston's lovely Five & Dime rooftop patio for a delicious lunch dedicated to honoring the graduates' hard work. This on-campus event lets us share professional stories, reflections, and laughter as the main graduation day approaches.", rsvp_enabled: false, comments_enabled: true, sort_order: 5 },
+      { id: "evt_obama", title: "Obama Presidential Center Visit", event_date: "2026-07-26", start_time: "15:00:00", end_time: "18:30:00", location: "6001 S Stony Island Ave, Chicago, IL 60637", description: "Explore a magnificent landmark of history and community inspiration on Chicago's South Side. We will tour the beautifully landscaped Obama Presidential Center grounds, taking in the grand architectural designs and learning about its vision for cultural and civic empowerment. It is an incredibly inspiring and scenic spot for a group walk.", rsvp_enabled: true, comments_enabled: true, sort_order: 6 },
+      { id: "evt_winery", title: "Dinner at Bronzeville Winery", event_date: "2026-07-26", start_time: "19:00:00", end_time: "21:00:00", location: "4420 S Cottage Grove Ave, Chicago, IL 60653", description: "Enjoy a sophisticated dining experience celebrating rich culture, exceptional wines, and fine food. Located in the historic Bronzeville neighborhood, this acclaimed modern restaurant pairs innovative seasonal dishes with a beautifully curated wine collection. We will toast to the future over a wonderful family-style dinner in an inviting, artistic space.", rsvp_enabled: true, comments_enabled: true, sort_order: 7 },
+      { id: "evt_convocation", title: "MSC Convocation (Commencement)", event_date: "2026-07-27", start_time: "10:00:00", end_time: "11:30:00", location: "Cahn Auditorium, 600 Emerson St, Evanston, IL 60201", description: "Doors open and check-in begins at 9:00 AM — please arrive early. Keynote speaker: Cynthia McCafferty, President & CEO of Hawthorne Strategy. The ceremony runs approximately 90 minutes. A professional photographer will capture each graduate crossing the stage at no charge. Please hold onto bags/purses for guests seated in the audience — graduates cannot carry anything during the procession. Pets aren't permitted (service animals only, per Northwestern policy and the ADA).", rsvp_enabled: true, comments_enabled: true, sort_order: 8 },
+      { id: "evt_reception", title: "Post-Convocation Reception", event_date: "2026-07-27", start_time: "11:30:00", end_time: "13:00:00", location: "Parkes Hall, 1870 Sheridan Rd, Evanston, IL 60208", description: "Join us at Parkes Hall, just behind Alice Millar Chapel and across from Cahn Auditorium, for desserts and refreshments. Graduates can pick up a gift from the MSC Alumni Association. The space may get crowded — thanks for your patience if capacity needs to be managed. Grab-and-go dessert will also be available at Cahn for anyone with other plans.", rsvp_enabled: false, comments_enabled: true, sort_order: 9 },
+      { id: "evt_reset", title: "Downtime / Reset", event_date: "2026-07-27", start_time: "13:00:00", end_time: "15:00:00", location: "Wherever your heart desires", description: "Take a well-deserved afternoon pause to relax, recharge your batteries, and reset before the grand evening celebration. Whether you choose to enjoy a quiet nap at the hotel, explore a local coffee shop, or take a peaceful stroll down the riverwalk, this open time slot is entirely yours to enjoy.", rsvp_enabled: false, comments_enabled: true, sort_order: 10 },
+      { id: "evt_rpm", title: "Post-Graduation Dinner at RPM Italian", event_date: "2026-07-27", start_time: "16:00:00", end_time: "18:30:00", location: "52 W Illinois St, Chicago, IL 60654", description: "Raise a glass of champagne to celebrate the newly minted Master of Science graduate in grand style! We are hosting our hallmark celebratory dinner at RPM Italian in River River North, featuring exceptional handmade pastas, premium steaks, and world-class service. It's time to dress up and celebrate Francis's achievements over an unforgettable culinary experience.", rsvp_enabled: true, comments_enabled: true, sort_order: 11 },
+      { id: "evt_farewell", title: "Farewell Brunch at Batter & Berries", event_date: "2026-07-28", start_time: "09:30:00", end_time: "11:00:00", location: "2748 N Lincoln Ave, Chicago, IL 60614", description: "Let's wrap up an absolutely perfect graduation weekend with a spectacular brunch feast! Gather with us at the famous Lincoln Park spot, Batter & Berries, known for its legendary flight of specialty French toasts and warm hospitality. We'll share final hugs, take last-minute photos, and send everyone off with full hearts and happy smiles.", rsvp_enabled: true, comments_enabled: true, sort_order: 12 }
+    ];
+
+    // ─── UTILITIES ───
+    function showToast(message, duration = 3000) {
+      const container = document.getElementById("toastContainer");
+      if (!container) return;
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.animation = "toastIn 0.25s reverse forwards";
+        setTimeout(() => toast.remove(), 250);
+      }, duration);
+    }
+
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.add("active");
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove("active");
+    }
+
+    // ─── INITIALIZATION FLOW ───
+    window.addEventListener("load", async () => {
+      // Connect to supabase Client safely with proxy fallback if blocked
+      try {
+        if (window.supabase) {
+          supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        } else {
+          throw new Error("Supabase script blocked or unavailable");
+        }
+      } catch (e) {
+        console.warn("Supabase initialization failed. Activating in-memory mock client.", e);
+        supabaseClient = {
+          from: () => ({
+            select: () => ({
+              order: () => ({
+                order: () => Promise.resolve({ data: [], error: null })
+              }),
+              eq: () => Promise.resolve({ data: [], error: null })
+            }),
+            insert: () => Promise.resolve({ data: [], error: null }),
+            update: () => ({ eq: () => Promise.resolve({ data: [], error: null }) }),
+            delete: () => ({ eq: () => Promise.resolve({ data: [], error: null }) })
+          }),
+          auth: {
+            getSession: () => Promise.resolve({ data: { session: null }, error: null }),
+            signInAnonymously: () => Promise.resolve({ data: { user: { id: 'mock-user-id' } }, error: null }),
+            signInWithPassword: () => Promise.resolve({ data: { user: { id: ADMIN_UID } }, error: null }),
+            signOut: () => Promise.resolve({ error: null })
+          },
+          channel: () => ({
+            on: function() { return this; },
+            subscribe: () => ({})
+          })
+        };
+      }
+
+      // Listen to connectivity status changes
+      window.addEventListener("online", handleConnectivityChange);
+      window.addEventListener("offline", handleConnectivityChange);
+      handleConnectivityChange();
+
+      // Initiate anonymous Session before database interaction
+      await handleAuthSessionSetup();
+
+      // Load initial screens and configurations
+      if (!guestName) {
+        document.getElementById("identityBanner").style.display = "flex";
+        openModal("modalIdentity");
+      } else {
+        document.getElementById("identityBanner").style.display = "none";
+      }
+
+      // Check for local administration configurations
+      if (localStorage.getItem("is_admin") === "true") {
+        isAdmin = true;
+        const ab = document.getElementById("adminBadge");
+        if (ab) ab.style.display = "inline-flex";
+        const logoutBtn = document.getElementById("btnAdminLogout");
+        if (logoutBtn) logoutBtn.style.display = "inline-flex";
+        const accessBtn = document.getElementById("btnAdminAccess");
+        if (accessBtn) accessBtn.style.display = "none";
+        document.querySelectorAll(".admin-only").forEach(el => el.style.display = "block");
+      }
+
+      // Seed baseline values safely with automatic local fallbacks
+      await fetchInitialDatabasePayload();
+
+      // Configure Realtime Subscriptions with graceful WebSocket fallback handling
+      setupRealtimeSubscriptions();
+
+      // Launch dynamic layout loop (clocks, intervals)
+      startTimelineCountdownTimer();
+    });
+
+    function handleConnectivityChange() {
+      const isOnline = navigator.onLine;
+      const indicator = document.getElementById("offlineIndicator");
+      if (indicator) {
+        if (!isOnline) {
+          indicator.style.display = "inline-block";
+          showToast("App is running offline. Actions will queue.");
+        } else {
+          indicator.style.display = "none";
+          processOfflineQueue();
+        }
+      }
+    }
+
+    async function handleAuthSessionSetup() {
+      try {
+        const { data, error } = await supabaseClient.auth.getSession();
+        if (data && data.session) {
+          currentUserSession = data.session.user;
+          localUserId = currentUserSession.id;
+          localStorage.setItem("local_user_id", localUserId);
+        } else {
+          const { data: signInData, error: signInError } = await supabaseClient.auth.signInAnonymously();
+          if (signInError) {
+            console.error("Anonymous authentication failed", signInError);
+          } else {
+            currentUserSession = signInData.user;
+            localUserId = signInData.user.id;
+            localStorage.setItem("local_user_id", localUserId);
+          }
+        }
+      } catch (err) {
+        console.warn("Authentication failed, proceeding in mock sandbox.", err);
+      }
+    }
+
+    async function fetchInitialDatabasePayload() {
+      // 1. Fetch Events
+      let evts = [];
+      try {
+        let { data, error: err1 } = await supabaseClient.from("events").select("*").order("event_date", { ascending: true }).order("sort_order", { ascending: true });
+        if (err1) throw err1;
+        evts = data || [];
+      } catch (e) {
+        console.warn("Could not download event list from Supabase", e);
+      }
+
+      // Safe seeding with in-memory fallback for guests to bypass RLS violations
+      if (evts.length === 0) {
+        console.log("No remote database events found. Falling back to static schedule in-memory.");
+        cachedEvents = SEED_EVENTS;
+        
+        // Attempt database write ONLY if Admin session is active
+        if (isAdmin) {
+          try {
+            const { data: inserted, error: insertError } = await supabaseClient.from("events").insert(SEED_EVENTS).select();
+            if (insertError) {
+              console.warn("RLS restriction prevented database seeding. Safe fallback in action:", insertError);
+            } else if (inserted) {
+              cachedEvents = inserted;
+              console.log("Remote database successfully seeded with events!");
+            }
+          } catch (err) {
+            console.warn("Silent seeding write error ignored:", err);
+          }
+        }
+      } else {
+        cachedEvents = evts;
+      }
+
+      // 2. Fetch RSVPs
+      try {
+        let { data: rsv } = await supabaseClient.from("rsvps").select("*");
+        cachedRsvps = rsv || [];
+      } catch (e) { console.warn(e); }
+
+      // 3. Fetch Announcements
+      try {
+        let { data: ann } = await supabaseClient.from("announcements").select("*").order("created_at", { ascending: false });
+        cachedAnnouncements = ann || [];
+      } catch (e) { console.warn(e); }
+
+      // 4. Fetch Comments
+      try {
+        let { data: comms } = await supabaseClient.from("comments").select("*").order("created_at", { ascending: true });
+        cachedComments = comms || [];
+      } catch (e) { console.warn(e); }
+
+      // 5. Fetch Media
+      try {
+        let { data: med } = await supabaseClient.from("media").select("*").order("created_at", { ascending: false });
+        cachedMedia = med || [];
+      } catch (e) { console.warn(e); }
+
+      // 6. Fetch Chat Messages
+      try {
+        let { data: msg } = await supabaseClient.from("messages").select("*").order("created_at", { ascending: true });
+        cachedMessages = msg || [];
+      } catch (e) { console.warn(e); }
+
+      // 7. Fetch Reactions
+      try {
+        let { data: react } = await supabaseClient.from("message_reactions").select("*");
+        cachedReactions = react || [];
+      } catch (e) { console.warn(e); }
+
+      // Build out structural displays
+      renderTimelineLayout();
+      renderAnnouncementsLayout();
+      renderMediaLayout();
+      renderChatMessagesLayout();
+      updateWhatsNextBanner();
+    }
+
+    // Gracefully fetch updates without triggering loud loading UI indicators
+    async function fetchDatabasePayloadQuietly() {
+      try {
+        let { data: evts } = await supabaseClient.from("events").select("*").order("event_date", { ascending: true }).order("sort_order", { ascending: true });
+        if (evts && evts.length > 0) cachedEvents = evts;
+
+        let { data: rsv } = await supabaseClient.from("rsvps").select("*");
+        if (rsv) cachedRsvps = rsv;
+
+        let { data: ann } = await supabaseClient.from("announcements").select("*").order("created_at", { ascending: false });
+        if (ann) cachedAnnouncements = ann;
+
+        let { data: comms } = await supabaseClient.from("comments").select("*").order("created_at", { ascending: true });
+        if (comms) cachedComments = comms;
+
+        let { data: med } = await supabaseClient.from("media").select("*").order("created_at", { ascending: false });
+        if (med) cachedMedia = med;
+
+        let { data: msg } = await supabaseClient.from("messages").select("*").order("created_at", { ascending: true });
+        if (msg) cachedMessages = msg;
+
+        let { data: react } = await supabaseClient.from("message_reactions").select("*");
+        if (react) cachedReactions = react;
+
+        renderTimelineLayout();
+        renderAnnouncementsLayout();
+        renderMediaLayout();
+        renderChatMessagesLayout();
+        updateWhatsNextBanner();
+      } catch (e) {
+        console.warn("Quiet database refresh issue:", e);
+      }
+    }
+
+    // ─── HTTP POLLING FALLBACK FOR WS SANDBOX RESTRICTIONS ───
+    function startPollingFallback() {
+      if (pollingInterval) return; // already polling
+      pollingInterval = setInterval(async () => {
+        await fetchDatabasePayloadQuietly();
+      }, 10000);
+    }
+
+    // ─── REALTIME CONFIGURATIONS with strict Exception Guarantees ───
+    function setupRealtimeSubscriptions() {
+      try {
+        const channel = supabaseClient.channel("room-changes");
+        
+        channel
+          .on("postgres_changes", { event: "*", schema: "public", table: "events" }, payload => {
+            if (payload.eventType === "INSERT") cachedEvents.push(payload.new);
+            if (payload.eventType === "UPDATE") cachedEvents = cachedEvents.map(e => e.id === payload.new.id ? payload.new : e);
+            if (payload.eventType === "DELETE") cachedEvents = cachedEvents.filter(e => e.id !== payload.old.id);
+            renderTimelineLayout();
+            updateWhatsNextBanner();
+          })
+          .on("postgres_changes", { event: "*", schema: "public", table: "rsvps" }, payload => {
+            if (payload.eventType === "INSERT") cachedRsvps.push(payload.new);
+            if (payload.eventType === "UPDATE") cachedRsvps = cachedRsvps.map(r => r.id === payload.new.id ? payload.new : r);
+            if (payload.eventType === "DELETE") cachedRsvps = cachedRsvps.filter(r => r.id !== payload.old.id);
+            renderTimelineLayout();
+          })
+          .on("postgres_changes", { event: "*", schema: "public", table: "announcements" }, payload => {
+            if (payload.eventType === "INSERT") cachedAnnouncements.unshift(payload.new);
+            if (payload.eventType === "UPDATE") cachedAnnouncements = cachedAnnouncements.map(a => a.id === payload.new.id ? payload.new : a);
+            if (payload.eventType === "DELETE") cachedAnnouncements = cachedAnnouncements.filter(a => a.id !== payload.old.id);
+            renderAnnouncementsLayout();
+          })
+          .on("postgres_changes", { event: "*", schema: "public", table: "comments" }, payload => {
+            if (payload.eventType === "INSERT") cachedComments.push(payload.new);
+            if (payload.eventType === "DELETE") cachedComments = cachedComments.filter(c => c.id !== payload.old.id);
+            renderAnnouncementsLayout();
+          })
+          .on("postgres_changes", { event: "*", schema: "public", table: "media" }, payload => {
+            if (payload.eventType === "INSERT") cachedMedia.unshift(payload.new);
+            if (payload.eventType === "DELETE") cachedMedia = cachedMedia.filter(m => m.id !== payload.old.id);
+            renderMediaLayout();
+          })
+          .on("postgres_changes", { event: "*", schema: "public", table: "messages" }, payload => {
+            if (payload.eventType === "INSERT") {
+              if (!cachedMessages.some(m => m.id === payload.new.id)) {
+                cachedMessages.push(payload.new);
+              }
+            }
+            if (payload.eventType === "DELETE") cachedMessages = cachedMessages.filter(m => m.id !== payload.old.id);
+            renderChatMessagesLayout();
+          })
+          .on("postgres_changes", { event: "*", schema: "public", table: "message_reactions" }, payload => {
+            if (payload.eventType === "INSERT") cachedReactions.push(payload.new);
+            if (payload.eventType === "DELETE") cachedReactions = cachedReactions.filter(r => r.id !== payload.old.id);
+            renderChatMessagesLayout();
+          });
+
+        channel.subscribe((status, err) => {
+          if (err || status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+            startPollingFallback();
+          }
+        });
+      } catch (error) {
+        startPollingFallback();
+      }
+    }
+
+    // ─── TAB NAVIGATION MANAGER ───
+    document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-page").forEach(page => page.classList.remove("active"));
+        
+        btn.classList.add("active");
+        const activeTabId = `page-${btn.dataset.tab}`;
+        document.getElementById(activeTabId).classList.add("active");
+
+        // Specific actions on tab opens
+        if (btn.dataset.tab === "chat") {
+          scrollChatToBottom();
+        }
+      });
+    });
+
+    // ─── GUEST USER REGISTRY ───
+    function showIdentityModal() {
+      openModal("modalIdentity");
+    }
+
+    function submitGuestIdentity() {
+      const nameInput = document.getElementById("inputGuestName").value.trim();
+      if (!nameInput) {
+        showToast("Please write a name before closing.");
+        return;
+      }
+      guestName = nameInput;
+      localStorage.setItem("guest_name", guestName);
+      
+      document.getElementById("identityBanner").style.display = "none";
+      closeModal("modalIdentity");
+      showToast(`Welcome ${guestName}! State saved.`);
+
+      renderTimelineLayout();
+      renderAnnouncementsLayout();
+    }
+
+    // ─── DYNAMIC WHATS NEXT COUNTER ───
+    function updateWhatsNextBanner() {
+      if (cachedEvents.length === 0) return;
+      
+      const now = new Date();
+      const currentUTC = Date.now();
+
+      // Find the first upcoming event in sorted chronological order (Chicago CT accurate timezone handling)
+      let nextEvent = null;
+      let minDiff = Infinity;
+
+      cachedEvents.forEach(evt => {
+        const [y, m, d] = evt.event_date.split("-").map(Number);
+        const [hr, min, sec] = (evt.start_time || "00:00:00").split(":").map(Number);
+        
+        // Construct localized date object matching exact timeline parameters
+        const eventStart = new Date(y, m - 1, d, hr, min, sec || 0);
+        const diff = eventStart - now;
+
+        if (diff > 0 && diff < minDiff) {
+          minDiff = diff;
+          nextEvent = evt;
+        }
+      });
+
+      const banner = document.getElementById("whatsNextBanner");
+      if (!nextEvent) {
+        banner.style.display = "none";
+        return;
+      }
+
+      banner.style.display = "flex";
+      document.getElementById("whatsNextTitle").textContent = nextEvent.title;
+      
+      const readableDate = new Date(nextEvent.event_date + "T00:00:00").toLocaleDateString("en-US", { weekday: 'short', month: 'short', day: 'numeric' });
+      const formattedTime = formatEventTime(nextEvent.start_time);
+      document.getElementById("whatsNextTime").textContent = `${readableDate} · ${formattedTime}`;
+
+      // Config map link
+      const mapLink = document.getElementById("whatsNextMapLink");
+      if (nextEvent.location) {
+        mapLink.style.display = "inline-flex";
+        mapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nextEvent.location)}`;
+      } else {
+        mapLink.style.display = "none";
+      }
+
+      // Attach global next event trigger logic for countdown clock
+      banner.dataset.targetTime = nextEvent.event_date + "T" + (nextEvent.start_time || "00:00:00");
+    }
+
+    function startTimelineCountdownTimer() {
+      setInterval(() => {
+        updateWhatsNextBanner();
+        const banner = document.getElementById("whatsNextBanner");
+        if (banner && banner.style.display !== "none" && banner.dataset.targetTime) {
+          const now = new Date().getTime();
+          // parse absolute target timestamp matching timezone local construct
+          const [datePart, timePart] = banner.dataset.targetTime.split("T");
+          const [y, m, d] = datePart.split("-").map(Number);
+          const [hr, min, sec] = timePart.split(":").map(Number);
+          const target = new Date(y, m - 1, d, hr, min, sec || 0).getTime();
+          
+          const diff = target - now;
+          if (diff <= 0) {
+            updateWhatsNextBanner();
+            return;
+          }
+
+          const hours = Math.floor(diff / (1000 * 60 * 60));
+          const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+          
+          let clockText = "";
+          if (hours > 0) {
+            clockText = `${hours}h ${minutes}m`;
+          } else {
+            clockText = `${minutes}m`;
+          }
+          document.getElementById("countdownValue").textContent = clockText;
+        }
+      }, 1000);
+    }
+
+    // ─── SCHEDULE TIMELINE RENDERING ───
+    function renderTimelineLayout() {
+      const wrapper = document.getElementById("scheduleTimeline");
+      wrapper.innerHTML = "";
+
+      if (cachedEvents.length === 0) {
+        wrapper.innerHTML = `<p style="text-align: center; color: var(--muted); padding: 40px 0;">No events listed yet.</p>`;
+        return;
+      }
+
+      // Group cached items by Date keys
+      const groups = {};
+      cachedEvents.forEach(evt => {
+        if (!groups[evt.event_date]) {
+          groups[evt.event_date] = [];
+        }
+        groups[evt.event_date].push(evt);
+      });
+
+      // Render out day blocks
+      Object.keys(groups).sort().forEach(dateStr => {
+        const evtsInDay = groups[dateStr];
+        const dayHeaderDate = new Date(dateStr + "T00:00:00");
+        const formattedDayTitle = dayHeaderDate.toLocaleDateString("en-US", { weekday: 'long', month: 'long', day: 'numeric' });
+        
+        const dayHeader = document.createElement("div");
+        dayHeader.className = "day-group-header";
+        dayHeader.innerHTML = `${formattedDayTitle}`;
+        wrapper.appendChild(dayHeader);
+
+        evtsInDay.forEach(evt => {
+          const card = document.createElement("div");
+          card.className = "card event-card";
+          card.id = `rsvp-evt-card-${evt.id}`;
+
+          // Map local neighborhood and website elements dynamically
+          const meta = getEventMetadata(evt.title);
+
+          // Check if RSVP is enabled to render consolidated RSVPs directly on cards
+          let rsvpBlockHTML = "";
+          if (evt.rsvp_enabled) {
+            let myStatus = null;
+            if (guestName) {
+              const found = cachedRsvps.find(r => r.event_id === evt.id && r.guest_name === guestName);
+              if (found) myStatus = found.status;
+            }
+
+            if (myStatus === "going") {
+              card.style.borderColor = "var(--accent)";
+            }
+
+            // Summary counts
+            const responders = cachedRsvps.filter(r => r.event_id === evt.id);
+            const countGoing = responders.filter(r => r.status === "going").length;
+            const countMaybe = responders.filter(r => r.status === "maybe").length;
+            const summaryStr = responders.length > 0 ? `Going: ${countGoing} · Maybe: ${countMaybe}` : "No responses logged yet";
+
+            rsvpBlockHTML = `
+              <div class="event-card-rsvp-block">
+                <div class="rsvp-header-row">
+                  <span class="rsvp-header-title">✉️ Will you attend?</span>
+                  <span class="rsvp-analytics">${summaryStr}</span>
+                </div>
+                <div class="rsvp-button-group">
+                  <button class="rsvp-toggle-btn ${myStatus === 'going' ? 'active' : ''}" data-status="going" onclick="toggleRsvp('${evt.id}', 'going')">Going</button>
+                  <button class="rsvp-toggle-btn ${myStatus === 'maybe' ? 'active' : ''}" data-status="maybe" onclick="toggleRsvp('${evt.id}', 'maybe')">Maybe</button>
+                  <button class="rsvp-toggle-btn ${myStatus === 'not_going' ? 'active' : ''}" data-status="not_going" onclick="toggleRsvp('${evt.id}', 'not_going')">No</button>
+                </div>
+              </div>
+            `;
+          }
+
+          // Directions and Website link rows
+          const mapsLinkHTML = evt.location 
+            ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(evt.location)}" target="_blank" class="event-location-address">📍 ${evt.location}</a>` 
+            : "";
+
+          const websiteLinkHTML = meta.website
+            ? `<a href="${meta.website}" target="_blank" class="btn sm" style="font-size: 0.75rem; padding: 4px 10px; margin-left: 8px;">🌐 Website</a>`
+            : "";
+
+          // Comments enabled indicators
+          const commentsCount = cachedComments.filter(c => c.announcement_id === null && c.text.startsWith(`[event_${evt.id}]`)).length;
+          const commentsIndicator = evt.comments_enabled 
+            ? `<button class="btn sm" onclick="openEventDetailModal('${evt.id}')" style="font-size: 0.75rem; padding: 4px 10px; margin-left: 8px;">💬 Comments (${commentsCount})</button>`
+            : "";
+
+          const calendarHTML = `<button class="btn sm" style="font-size: 0.75rem; padding: 4px 10px;" onclick="downloadCalendarInvite('${evt.id}')">Add to Calendar</button>`;
+
+          card.innerHTML = `
+            <div class="event-header">
+              <div class="event-title-area">
+                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px;">
+                  <span class="time-badge">🕒 ${formatEventTime(evt.start_time)}${evt.end_time ? ' - ' + formatEventTime(evt.end_time) : ''}</span>
+                  <span class="neighborhood-pill">🏘️ ${meta.neighborhood}</span>
+                </div>
+                <h3 class="event-title">${evt.title}</h3>
+                ${mapsLinkHTML}
+              </div>
+              ${isAdmin ? `
+                <button class="btn sm" style="background: var(--surface2);" onclick="showEditEventModal('${evt.id}')">Edit</button>
+              ` : ""}
+            </div>
+            ${evt.description ? `<p class="event-description">${evt.description}</p>` : ""}
+            <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
+              ${calendarHTML}
+              ${websiteLinkHTML}
+              ${commentsIndicator}
+            </div>
+            ${rsvpBlockHTML}
+          `;
+          wrapper.appendChild(card);
+        });
+      });
+    }
+
+    // Time calculations
+    function formatEventTime(timeStr) {
+      if (!timeStr) return "TBD";
+      const [h, m] = timeStr.split(":");
+      const hours = parseInt(h);
+      const ampm = hours >= 12 ? 'pm' : 'am';
+      const formattedHours = hours % 12 || 12;
+      return `${formattedHours}:${m} ${ampm}`;
+    }
+
+    // ─── ADMIN DASHBOARD LOGIC ───
+    function showAdminGateModal() {
+      openModal("modalAdminGate");
+    }
+
+    async function handleAdminLogin() {
+      const passcode = document.getElementById("adminPasscode").value;
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+
+      if (passcode !== ADMIN_PASSCODE) {
+        showToast("Incorrect passcode.");
+        return;
+      }
+
+      if (!email || !password) {
+        showToast("Please provide your admin email and password.");
+        return;
+      }
+
+      showToast("Verifying Credentials...");
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+
+      if (error) {
+        showToast(`Verification Failed: ${error.message}`);
+        return;
+      }
+
+      if (data.user.id !== ADMIN_UID) {
+        showToast("Access Denied: This authentication is not authorized.");
+        await supabaseClient.auth.signOut();
+        return;
+      }
+
+      isAdmin = true;
+      localStorage.setItem("is_admin", "true");
+      document.getElementById("adminBadge").style.display = "inline-flex";
+      document.getElementById("btnAdminLogout").style.display = "inline-flex";
+      document.getElementById("btnAdminAccess").style.display = "none";
+      document.querySelectorAll(".admin-only").forEach(el => el.style.display = "block");
+
+      closeModal("modalAdminGate");
+      showToast("Access Granted: Welcome Admin Mode.");
+      
+      await fetchInitialDatabasePayload();
+    }
+
+    async function handleAdminLogout() {
+      await supabaseClient.auth.signOut();
+      isAdmin = false;
+      localStorage.setItem("is_admin", "false");
+      document.getElementById("adminBadge").style.display = "none";
+      document.getElementById("btnAdminLogout").style.display = "none";
+      document.getElementById("btnAdminAccess").style.display = "inline-flex";
+      document.querySelectorAll(".admin-only").forEach(el => el.style.display = "none");
+      
+      await handleAuthSessionSetup();
+      
+      showToast("Signed out of Admin Mode.");
+      renderTimelineLayout();
+    }
+
+    // ─── EVENTS MANAGEMENT ───
+    function showAddEventModal() {
+      document.getElementById("eventModalTitle").textContent = "Create Event";
+      document.getElementById("editEventId").value = "";
+      document.getElementById("eventTitle").value = "";
+      document.getElementById("eventDate").value = "2026-07-24";
+      document.getElementById("eventStartTime").value = "12:00";
+      document.getElementById("eventEndTime").value = "14:00";
+      document.getElementById("eventLocation").value = "";
+      document.getElementById("eventDescription").value = "";
+      document.getElementById("eventRsvpEnabled").checked = true;
+      document.getElementById("eventCommentsEnabled").checked = true;
+      document.getElementById("btnDeleteEvent").style.display = "none";
+      openModal("modalAddEvent");
+    }
+
+    function showEditEventModal(eventId) {
+      const evt = cachedEvents.find(e => e.id === eventId);
+      if (!evt) return;
+
+      document.getElementById("eventModalTitle").textContent = "Modify Event";
+      document.getElementById("editEventId").value = evt.id;
+      document.getElementById("eventTitle").value = evt.title;
+      document.getElementById("eventDate").value = evt.event_date;
+      document.getElementById("eventStartTime").value = evt.start_time || "";
+      document.getElementById("eventEndTime").value = evt.end_time || "";
+      document.getElementById("eventLocation").value = evt.location || "";
+      document.getElementById("eventDescription").value = evt.description || "";
+      document.getElementById("eventRsvpEnabled").checked = evt.rsvp_enabled;
+      document.getElementById("eventCommentsEnabled").checked = evt.comments_enabled;
+      document.getElementById("btnDeleteEvent").style.display = "inline-block";
+      openModal("modalAddEvent");
+    }
+
+    async function submitEventForm() {
+      const id = document.getElementById("editEventId").value;
+      const payload = {
+        title: document.getElementById("eventTitle").value.trim(),
+        event_date: document.getElementById("eventDate").value,
+        start_time: document.getElementById("eventStartTime").value || null,
+        end_time: document.getElementById("eventEndTime").value || null,
+        location: document.getElementById("eventLocation").value.trim(),
+        description: document.getElementById("eventDescription").value.trim(),
+        rsvp_enabled: document.getElementById("eventRsvpEnabled").checked,
+        comments_enabled: document.getElementById("eventCommentsEnabled").checked
+      };
+
+      if (!payload.title || !payload.event_date) {
+        showToast("Title and Date are required.");
+        return;
+      }
+
+      showToast("Saving changes...");
+      if (id) {
+        const { error } = await supabaseClient.from("events").update(payload).eq("id", id);
+        if (error) showToast(`Error saving: ${error.message}`);
+        else {
+          showToast("Event successfully updated.");
+          closeModal("modalAddEvent");
+          await fetchInitialDatabasePayload();
+        }
+      } else {
+        const { error } = await supabaseClient.from("events").insert(payload);
+        if (error) showToast(`Error creating: ${error.message}`);
+        else {
+          showToast("Event successfully created.");
+          closeModal("modalAddEvent");
+          await fetchInitialDatabasePayload();
+        }
+      }
+    }
+
+    async function deleteEvent() {
+      const id = document.getElementById("editEventId").value;
+      if (!id) return;
+      if (confirm("Are you sure you want to delete this event?")) {
+        const { error } = await supabaseClient.from("events").delete().eq("id", id);
+        if (error) showToast(`Error deleting: ${error.message}`);
+        else {
+          showToast("Event deleted.");
+          closeModal("modalAddEvent");
+          await fetchInitialDatabasePayload();
+        }
+      }
+    }
+
+    // ─── ADD TO CALENDAR / ICS FILE GENERATION ───
+    function downloadCalendarInvite(eventId) {
+      const evt = cachedEvents.find(e => e.id === eventId);
+      if (!evt) return;
+
+      const title = evt.title;
+      const description = evt.description || "Francis Roberts Northwestern Graduation Weekend";
+      const location = evt.location || "Northwestern University, Evanston, IL";
+      
+      const datePart = evt.event_date.replace(/-/g, "");
+      const startPart = evt.start_time ? evt.start_time.replace(/:/g, "") : "000000";
+      const endPart = evt.end_time ? evt.end_time.replace(/:/g, "") : "235959";
+
+      const dtStart = `${datePart}T${startPart}`;
+      const dtEnd = `${datePart}T${endPart}`;
+
+      const icsTemplate = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Northwestern Graduation//Grad App 2026//EN",
+        "BEGIN:VEVENT",
+        `SUMMARY:${title}`,
+        `DESCRIPTION:${description}`,
+        `LOCATION:${location}`,
+        `DTSTART;TZID=America/Chicago:${dtStart}`,
+        `DTEND;TZID=America/Chicago:${dtEnd}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsTemplate], { type: "text/calendar;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `${title.toLowerCase().replace(/[^a-z0-9]/g, "_")}.ics`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("Calendar file (.ics) downloaded!");
+    }
+
+    // ─── ANNOUNCEMENTS & COMMENTS FEED ───
+    function renderAnnouncementsLayout() {
+      const wrapper = document.getElementById("announcementsFeed");
+      wrapper.innerHTML = "";
+
+      if (cachedAnnouncements.length === 0) {
+        wrapper.innerHTML = `<p style="text-align: center; color: var(--muted); padding: 40px 0;">No announcements published yet.</p>`;
+        return;
+      }
+
+      cachedAnnouncements.forEach(ann => {
+        const card = document.createElement("div");
+        card.className = "card announcement-card";
+
+        const formattedDate = new Date(ann.created_at).toLocaleString("en-US", { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+        const comments = cachedComments.filter(c => c.announcement_id === ann.id);
+        let commentsHTML = "";
+
+        comments.forEach(comm => {
+          commentsHTML += `
+            <div class="comment-item">
+              <span class="comment-author">${comm.guest_name}</span>: ${comm.text}
+              <span class="comment-date">${new Date(comm.created_at).toLocaleTimeString("en-US", {hour: '2-digit', minute:'2-digit'})}</span>
+              ${(isAdmin || comm.user_id === localUserId) ? `
+                <button onclick="deleteComment('${comm.id}')" style="background:none; border:none; color:var(--rose); font-size:0.7rem; margin-left:6px; cursor:pointer;">Delete</button>
+              ` : ""}
+            </div>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="announcement-meta-row">
+            <span style="font-weight: 800;">Broadcast from ${ann.author}</span>
+            <span>${formattedDate}</span>
+          </div>
+          <p class="announcement-text">${ann.text}</p>
+          
+          <div class="comments-wrapper">
+            <h4 style="font-size: 0.85rem; margin-bottom: 8px;">Comments (${comments.length})</h4>
+            <div id="announcement-comments-${ann.id}">
+              ${commentsHTML || '<p style="font-size:0.8rem; color:var(--muted); font-style:italic;">No comments yet.</p>'}
+            </div>
+            <div class="comment-input-row">
+              <input type="text" id="inputComment-${ann.id}" class="form-control" style="font-size: 0.82rem;" placeholder="Add supportive comment..." onkeydown="if(event.key === 'Enter') submitComment('${ann.id}')"/>
+              <button class="btn sm primary" onclick="submitComment('${ann.id}')">Post</button>
+            </div>
+          </div>
+          ${isAdmin ? `<button onclick="deleteAnnouncement('${ann.id}')" class="btn sm" style="margin-top: 14px; background:var(--rose-light); color:var(--rose); border-color:var(--rose);">Delete Announcement</button>` : ""}
+        `;
+        wrapper.appendChild(card);
+      });
+    }
+
+    async function submitAnnouncement() {
+      const text = document.getElementById("txtNewAnnouncement").value.trim();
+      if (!text) return;
+
+      const { error } = await supabaseClient.from("announcements").insert({ text, author: "Francis" });
+      if (error) {
+        showToast(`Could not post announcement: ${error.message}`);
+      } else {
+        document.getElementById("txtNewAnnouncement").value = "";
+        showToast("Announcement published!");
+        await fetchInitialDatabasePayload();
+      }
+    }
+
+    async function deleteAnnouncement(annId) {
+      if (confirm("Delete this announcement permanently?")) {
+        const { error } = await supabaseClient.from("announcements").delete().eq("id", annId);
+        if (error) showToast(error.message);
+        else await fetchInitialDatabasePayload();
+      }
+    }
+
+    async function submitComment(annId) {
+      if (!guestName) {
+        showToast("Please register your guest name before commenting.");
+        showIdentityModal();
+        return;
+      }
+
+      const input = document.getElementById(`inputComment-${annId}`);
+      const text = input.value.trim();
+      if (!text) return;
+
+      const { error } = await supabaseClient.from("comments").insert({
+        announcement_id: annId,
+        guest_name: guestName,
+        text: text,
+        user_id: localUserId
+      });
+
+      if (error) {
+        showToast(`Could not send comment: ${error.message}`);
+      } else {
+        input.value = "";
+        await fetchInitialDatabasePayload();
+      }
+    }
+
+    async function deleteComment(commentId) {
+      if (confirm("Delete comment?")) {
+        const { error } = await supabaseClient.from("comments").delete().eq("id", commentId);
+        if (error) showToast(error.message);
+        else await fetchInitialDatabasePayload();
+      }
+    }
+
+    // ─── INDIVIDUAL EVENT DETAIL VIEW / DISCUSSIONS ───
+    let currentDetailEventId = null;
+    function openEventDetailModal(eventId) {
+      const evt = cachedEvents.find(e => e.id === eventId);
+      if (!evt) return;
+
+      currentDetailEventId = eventId;
+      document.getElementById("detailEventTitle").textContent = evt.title;
+      document.getElementById("detailEventDesc").textContent = evt.description || "No specific instructions provided.";
+      document.getElementById("detailEventLoc").textContent = evt.location ? `🗺️ Address: ${evt.location}` : "📍 Location: On site";
+
+      renderEventCommentsList();
+
+      const commentsArea = document.getElementById("eventCommentsArea");
+      if (evt.comments_enabled) {
+        commentsArea.style.display = "block";
+        const btnSubmit = document.getElementById("btnSubmitEventComment");
+        btnSubmit.onclick = submitEventComment;
+      } else {
+        commentsArea.style.display = "none";
+      }
+
+      openModal("modalEventDetail");
+    }
+
+    function renderEventCommentsList() {
+      const wrapper = document.getElementById("eventCommentsList");
+      wrapper.innerHTML = "";
+
+      const prefix = `[event_${currentDetailEventId}]`;
+      const filtered = cachedComments.filter(c => c.announcement_id === null && c.text.startsWith(prefix));
+
+      if (filtered.length === 0) {
+        wrapper.innerHTML = `<p style="font-size: 0.8rem; color: var(--muted); font-style: italic; padding: 10px 0;">No comments added yet.</p>`;
+        return;
+      }
+
+      filtered.forEach(c => {
+        const cleanText = c.text.substring(prefix.length);
+        const item = document.createElement("div");
+        item.className = "comment-item";
+        item.innerHTML = `
+          <span class="comment-author">${c.guest_name}</span>: ${cleanText}
+          <span class="comment-date">${new Date(c.created_at).toLocaleTimeString("en-US", {hour: '2-digit', minute:'2-digit'})}</span>
+          ${(isAdmin || c.user_id === localUserId) ? `
+            <button onclick="deleteEventComment('${c.id}')" style="background:none; border:none; color:var(--rose); font-size:0.7rem; margin-left:6px; cursor:pointer;">Delete</button>
+          ` : ""}
+        `;
+        wrapper.appendChild(item);
+      });
+    }
+
+    async function submitEventComment() {
+      if (!guestName) {
+        showToast("Please register your guest name before commenting.");
+        showIdentityModal();
+        return;
+      }
+
+      const input = document.getElementById("inputEventComment");
+      const rawText = input.value.trim();
+      if (!rawText) return;
+
+      const prefixText = `[event_${currentDetailEventId}]${rawText}`;
+      const { error } = await supabaseClient.from("comments").insert({
+        announcement_id: null,
+        guest_name: guestName,
+        text: prefixText,
+        user_id: localUserId
+      });
+
+      if (error) {
+        showToast(error.message);
+      } else {
+        input.value = "";
+        await fetchInitialDatabasePayload();
+        renderEventCommentsList();
+      }
+    }
+
+    async function deleteEventComment(id) {
+      if (confirm("Delete comment?")) {
+        const { error } = await supabaseClient.from("comments").delete().eq("id", id);
+        if (error) showToast(error.message);
+        else {
+          await fetchInitialDatabasePayload();
+          renderEventCommentsList();
+        }
+      }
+    }
+
+    // ─── RSVP INTERFACES & CELEBRATION ENGINE ───
+    async function toggleRsvp(eventId, status) {
+      if (!guestName) {
+        showToast("Please register your guest name before submitting RSVPs.");
+        showIdentityModal();
+        return;
+      }
+
+      const previousRsvp = cachedRsvps.find(r => r.event_id === eventId && r.guest_name === guestName);
+      const isNewGoing = (status === "going") && (!previousRsvp || previousRsvp.status !== "going");
+
+      showToast("Updating response status...");
+
+      if (previousRsvp) {
+        const { error } = await supabaseClient.from("rsvps").update({ status }).eq("id", previousRsvp.id);
+        if (error) {
+          showToast(`Error: ${error.message}`);
+          return;
+        }
+      } else {
+        const { error } = await supabaseClient.from("rsvps").insert({
+          event_id: eventId,
+          guest_name: guestName,
+          status: status,
+          user_id: localUserId
+        });
+        if (error) {
+          showToast(`Error: ${error.message}`);
+          return;
+        }
+      }
+
+      showToast("RSVP Status Synced!");
+      await fetchInitialDatabasePayload();
+
+      if (isNewGoing) {
+        const targetEvt = cachedEvents.find(e => e.id === eventId);
+        launchRsvpCelebration(targetEvt ? targetEvt.title : "Graduation Celebration");
+        
+        const card = document.getElementById(`rsvp-evt-card-${eventId}`);
+        if (card) {
+          card.classList.add("celebrating");
+          setTimeout(() => card.classList.remove("celebrating"), 3000);
+        }
+      }
+    }
+
+    function triggerManualCelebration() {
+      // Plays programmatic fanfare + triggers standard full rockets burst
+      playCelebrationSound();
+      launchRsvpCelebration("Francis Graduation Day 🎉");
+    }
+
+    // Canvas Celebration choreography from previous completion animation
+    function launchRsvpCelebration(eventTitle) {
+      const banner = document.getElementById("rsvp-celebration-banner");
+      document.getElementById("celebrationBannerSub").textContent = `See you at: ${eventTitle}`;
+      
+      banner.classList.remove("hide");
+      banner.classList.add("show");
+      setTimeout(() => {
+        banner.classList.remove("show");
+        banner.classList.add("hide");
+      }, 3500);
+
+      // Play chime fanfare audio accompanying confetti!
+      playCelebrationSound();
+
+      const canvas = document.getElementById("rsvp-confetti-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const W = canvas.width, H = canvas.height;
+
+      // Confetti color palette (Northwestern purple tints only + white)
+      const colors = ['#4E2A84','#684C96','#836EAA','#A495C3','#CCC4DF','#E4E0EE','#765DA0','#ffffff'];
+      const particles = [];
+
+      function addBurst(cx, cy, count) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i / count) + (Math.random() - .5) * .5;
+          const speed = Math.random() * 8 + 2;
+          particles.push({
+            type: 'confetti',
+            x: cx, y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            w: Math.random() * 9 + 4, h: Math.random() * 5 + 2,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * Math.PI * 2, rotV: (Math.random() - .5) * .25,
+            gravity: .15, drag: .97, opacity: 1,
+          });
+        }
+      }
+
+      // 6 Rockets staggered arcing upward exploding at apex
+      const rocketXPositions = [.12, .28, .44, .56, .72, .88];
+      rocketXPositions.forEach((rx, i) => {
+        setTimeout(() => {
+          const targetY = H * (.1 + Math.random() * .35);
+          particles.push({
+            type: 'rocket',
+            x: rx * W + (Math.random() - .5) * 30,
+            y: H,
+            vx: (Math.random() - .5) * 1.5,
+            vy: -(22 + Math.random() * 8),
+            targetY,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            opacity: 1,
+            exploded: false,
+            w: 4, h: 4,
+            gravity: .4,
+            drag: 1,
+            rot: 0, rotV: 0,
+          });
+        }, i * 220);
+      });
+
+      // Corner Cannons fire at 1500ms
+      setTimeout(() => {
+        for (let i = 0; i < 65; i++) {
+          const angle = -Math.PI / 4 + (Math.random() - .5) * .9;
+          const speed = Math.random() * 10 + 5;
+          particles.push({ type: 'confetti', x: 0, y: H, vx: Math.cos(angle)*speed, vy: Math.sin(angle)*speed, w: Math.random()*8+4, h: Math.random()*5+2, color: colors[Math.floor(Math.random()*colors.length)], rot: 0, rotV: (Math.random()-.5)*.3, gravity: .16, drag: .97, opacity: 1 });
+        }
+        for (let i = 0; i < 65; i++) {
+          const angle = -Math.PI * 3/4 + (Math.random() - .5) * .9;
+          const speed = Math.random() * 10 + 5;
+          particles.push({ type: 'confetti', x: W, y: H, vx: Math.cos(angle)*speed, vy: Math.sin(angle)*speed, w: Math.random()*8+4, h: Math.random()*5+2, color: colors[Math.floor(Math.random()*colors.length)], rot: 0, rotV: (Math.random()-.5)*.3, gravity: .16, drag: .97, opacity: 1 });
+        }
+      }, 1500);
+
+      // Staggered screen bursts at 1700ms onwards
+      const burstPoints = [[.2,.25],[.8,.2],[.5,.12],[.15,.6],[.85,.55],[.5,.45]];
+      burstPoints.forEach(([rx, ry], i) => {
+        setTimeout(() => addBurst(rx*W, ry*H, 50), 1700 + i * 180);
+      });
+
+      let tick = 0;
+      let rafId;
+      const toAdd = [];
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        tick++;
+
+        while (toAdd.length) particles.push(toAdd.pop());
+
+        let anyVisible = false;
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+
+          if (p.type === 'rocket') {
+            p.vy += p.gravity;
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.opacity > 0) {
+              anyVisible = true;
+              ctx.save();
+              ctx.globalAlpha = p.opacity;
+              ctx.fillStyle = p.color;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+
+            if (!p.exploded && p.vy >= -1) {
+              p.exploded = true;
+              p.opacity = 0;
+              for (let j = 0; j < 60; j++) {
+                const angle = (Math.PI * 2 * j / 60) + (Math.random() - .5) * .5;
+                const speed = Math.random() * 9 + 2;
+                toAdd.push({ type: 'confetti', x: p.x, y: p.y, vx: Math.cos(angle)*speed, vy: Math.sin(angle)*speed, w: Math.random()*10+4, h: Math.random()*5+2, color: colors[Math.floor(Math.random()*colors.length)], rot: Math.random()*Math.PI*2, rotV: (Math.random()-.5)*.25, gravity: .14, drag: .97, opacity: 1 });
+              }
+            }
+          } else {
+            p.vx *= p.drag; p.vy *= p.drag;
+            p.vy += p.gravity;
+            p.x += p.vx; p.y += p.vy;
+            p.rot += p.rotV;
+            if (tick > 90) p.opacity -= .011;
+            if (p.opacity <= 0) continue;
+            anyVisible = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.opacity);
+            ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+            ctx.restore();
+          }
+        }
+
+        // Capped loop at 600 frames
+        if ((anyVisible || tick < 300) && tick < 600) {
+          rafId = requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, W, H);
+        }
+      }
+
+      cancelAnimationFrame(rafId);
+      draw();
+    }
+
+    // ─── MEDIA GRID WALL LOGIC ───
+    function renderMediaLayout() {
+      const wrapper = document.getElementById("mediaGrid");
+      wrapper.innerHTML = "";
+
+      if (cachedMedia.length === 0) {
+        wrapper.innerHTML = `<p style="text-align: center; color: var(--muted); padding: 40px 0; grid-column: 1/-1;">No photos or videos shared yet.</p>`;
+        return;
+      }
+
+      cachedMedia.forEach(m => {
+        const item = document.createElement("div");
+        item.className = "media-card";
+
+        // Supabase image transformation parameters
+        let renderUrl = m.file_url;
+        if (m.media_type === "photo") {
+          renderUrl = `${m.file_url}?width=400&height=400&resize=cover`;
+        }
+
+        const isVideo = m.media_type === "video";
+        item.onclick = () => openLightbox(m.file_url, m.media_type);
+
+        item.innerHTML = `
+          ${isVideo ? `
+            <video src="${m.file_url}" preload="metadata"></video>
+            <div class="media-play-overlay">
+              <svg style="width:20px; height:20px; fill:currentColor;" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          ` : `
+            <img src="${renderUrl}" alt="shared memory" loading="lazy"/>
+          `}
+          <div class="media-uploader-badge">
+            ${m.uploader_name || "Guest"}
+            ${isAdmin ? `<span onclick="event.stopPropagation(); deleteMediaFile('${m.id}', '${m.file_url}')" style="color:var(--rose); font-weight:bold; float:right; cursor:pointer;">Delete</span>` : ""}
+          </div>
+        `;
+        wrapper.appendChild(item);
+      });
+    }
+
+    function triggerMediaInput() {
+      if (!guestName) {
+        showToast("Please register your guest name before uploading memories.");
+        showIdentityModal();
+        return;
+      }
+      document.getElementById("mediaFileInput").click();
+    }
+
+    async function handleMediaSelection(e) {
+      const files = [...e.target.files];
+      if (files.length === 0) return;
+
+      if (files.length > 40) {
+        showToast("Maximum batch upload is capped at 40 files.");
+        return;
+      }
+
+      const uploadQueue = [];
+      for (const file of files) {
+        const localId = "med_" + Date.now() + "_" + Math.random().toString(36).substr(2, 5);
+        const mediaType = file.type.startsWith("video") ? "video" : "photo";
+        
+        uploadQueue.push({
+          localId,
+          fileObject: file,
+          name: file.name,
+          type: file.type,
+          mediaType,
+          guestName: guestName
+        });
+      }
+
+      if (!navigator.onLine) {
+        showToast("Offline: Adding media files to IndexedDB upload queue...");
+        for (const item of uploadQueue) {
+          await addMediaToOfflineDB(item);
+        }
+        updateOfflineIndicatorsUI();
+        return;
+      }
+
+      await processMediaBatchSequentially(uploadQueue);
+    }
+
+    async function processMediaBatchSequentially(queue) {
+      const badge = document.getElementById("mediaQueueBadge");
+      const badgeText = document.getElementById("mediaQueueText");
+      
+      badge.style.display = "inline-flex";
+      let count = 1;
+      const total = queue.length;
+
+      for (const item of queue) {
+        badgeText.textContent = `Uploading ${count} of ${total}...`;
+        const success = await uploadSingleMediaFile(item);
+        if (success) {
+          count++;
+        } else {
+          showToast(`File upload failed for ${item.name}. Queued offline.`);
+          await addMediaToOfflineDB(item);
+        }
+      }
+
+      badge.style.display = "none";
+      showToast("Media batch complete.");
+      await fetchInitialDatabasePayload();
+    }
+
+    async function uploadSingleMediaFile(item) {
+      try {
+        const fileExt = item.name.split(".").pop();
+        const path = `uploads/${Date.now()}_${Math.random().toString(36).substr(2, 5)}.${fileExt}`;
+
+        const { error } = await supabaseClient.storage.from("media").upload(path, item.fileObject, {
+          cacheControl: "3600",
+          upsert: false
+        });
+
+        if (error) return false;
+
+        const { data: publicUrlData } = supabaseClient.storage.from("media").getPublicUrl(path);
+        const fileUrl = publicUrlData.publicUrl;
+
+        const { error: dbError } = await supabaseClient.from("media").insert({
+          uploader_name: item.guestName,
+          file_url: fileUrl,
+          media_type: item.mediaType,
+          user_id: localUserId
+        });
+
+        if (dbError) return false;
+
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function deleteMediaFile(mediaId, fileUrl) {
+      if (confirm("Permanently delete this photo/video?")) {
+        showToast("Deleting...");
+        const match = fileUrl.match(/\/media\/(.+)$/);
+        if (match) {
+          await supabaseClient.storage.from("media").remove([match[1]]);
+        }
+        const { error } = await supabaseClient.from("media").delete().eq("id", mediaId);
+        if (error) showToast(error.message);
+        else {
+          showToast("Media deleted.");
+          await fetchInitialDatabasePayload();
+        }
+      }
+    }
+
+    // ─── OFFLINE STORAGE SYNC ARCHITECTURE ───
+    async function addMessageToOfflineDB(message) {
+      return new Promise((resolve) => {
+        const tx = db.transaction("offline_messages", "readwrite");
+        const store = tx.objectStore("offline_messages");
+        store.put(message);
+        tx.oncomplete = () => resolve(true);
+      });
+    }
+
+    async function addMediaToOfflineDB(mediaItem) {
+      return new Promise((resolve) => {
+        const tx = db.transaction("offline_media", "readwrite");
+        const store = tx.objectStore("offline_media");
+        store.put({
+          localId: mediaItem.localId,
+          fileBlob: mediaItem.fileObject,
+          name: mediaItem.name,
+          type: mediaItem.type,
+          mediaType: mediaItem.mediaType,
+          guestName: mediaItem.guestName
+        });
+        tx.oncomplete = () => resolve(true);
+      });
+    }
+
+    async function getOfflineMessages() {
+      return new Promise((resolve) => {
+        if (!db) return resolve([]);
+        const tx = db.transaction("offline_messages", "readonly");
+        const store = tx.objectStore("offline_messages");
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result || []);
+      });
+    }
+
+    async function getOfflineMedia() {
+      return new Promise((resolve) => {
+        if (!db) return resolve([]);
+        const tx = db.transaction("offline_media", "readonly");
+        const store = tx.objectStore("offline_media");
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result || []);
+      });
+    }
+
+    async function removeMessageFromOfflineDB(localId) {
+      return new Promise((resolve) => {
+        const tx = db.transaction("offline_messages", "readwrite");
+        const store = tx.objectStore("offline_messages");
+        store.delete(localId);
+        tx.oncomplete = () => resolve(true);
+      });
+    }
+
+    async function removeMediaFromOfflineDB(localId) {
+      return new Promise((resolve) => {
+        const tx = db.transaction("offline_media", "readwrite");
+        const store = tx.objectStore("offline_media");
+        store.delete(localId);
+        tx.oncomplete = () => resolve(true);
+      });
+    }
+
+    function updateOfflineIndicatorsUI() {
+      getOfflineMedia().then(queued => {
+        const badge = document.getElementById("mediaQueueBadge");
+        const badgeText = document.getElementById("mediaQueueText");
+        if (queued.length > 0) {
+          badge.style.display = "inline-flex";
+          badgeText.textContent = `${queued.length} photos waiting to upload`;
+        } else {
+          badge.style.display = "none";
+        }
+      });
+    }
+
+    async function processOfflineQueue() {
+      if (!navigator.onLine || !db) return;
+
+      const messages = await getOfflineMessages();
+      for (const msg of messages) {
+        let uploadUrl = null;
+        if (msg.imageBlob) {
+          const fileExt = msg.imageName.split(".").pop();
+          const path = `chat/${Date.now()}.${fileExt}`;
+          const { error } = await supabaseClient.storage.from("media").upload(path, msg.imageBlob);
+          if (!error) {
+            const { data: pub } = supabaseClient.storage.from("media").getPublicUrl(path);
+            uploadUrl = pub.publicUrl;
+          }
+        }
+
+        const { error } = await supabaseClient.from("messages").insert({
+          sender_name: msg.sender_name,
+          text: msg.text,
+          image_url: uploadUrl,
+          user_id: localUserId
+        });
+
+        if (!error) {
+          await removeMessageFromOfflineDB(msg.localId);
+        }
+      }
+
+      const media = await getOfflineMedia();
+      if (media.length > 0) {
+        showToast(`Syncing ${media.length} media files uploaded while offline...`);
+        const formattedBatch = media.map(m => ({
+          localId: m.localId,
+          fileObject: m.fileBlob,
+          name: m.name,
+          type: m.type,
+          mediaType: m.mediaType,
+          guestName: m.guestName
+        }));
+
+        await processMediaBatchSequentially(formattedBatch);
+        for (const item of formattedBatch) {
+          await removeMediaFromOfflineDB(item.localId);
+        }
+      }
+
+      updateOfflineIndicatorsUI();
+      await fetchInitialDatabasePayload();
+    }
+
+    // ─── EMOJI KEYBOARD AND REACTIONS ───
+    let currentActiveEmojiMessageId = null;
+
+    function showEmojiSelector(msgId, event) {
+      event.stopPropagation();
+      currentActiveEmojiMessageId = msgId;
+      document.getElementById("emojiSearchField").value = "";
+      renderEmojiGrid(ALL_EMOJIS);
+      openModal("modalEmojiPicker");
+    }
+
+    function renderEmojiGrid(emojis) {
+      const wrapper = document.getElementById("emojiPickerGrid");
+      wrapper.innerHTML = "";
+
+      if (emojis.length === 0) {
+        wrapper.innerHTML = `<p style="grid-column: 1/-1; text-align:center; font-size:0.8rem; color:var(--muted); padding: 12px 0;">No emojis found</p>`;
+        return;
+      }
+
+      emojis.forEach(emoji => {
+        const btn = document.createElement("div");
+        btn.className = "emoji-btn";
+        btn.textContent = emoji;
+        btn.onclick = () => {
+          toggleEmojiReaction(currentActiveEmojiMessageId, emoji);
+          closeModal("modalEmojiPicker");
+        };
+        wrapper.appendChild(btn);
+      });
+    }
+
+    function filterEmojiGrid() {
+      const q = document.getElementById("emojiSearchField").value.trim().toLowerCase();
+      if (!q) {
+        renderEmojiGrid(ALL_EMOJIS);
+        return;
+      }
+
+      const filtered = ALL_EMOJIS.filter(emoji => {
+        const desc = EMOJI_NAMES[emoji] || "";
+        return desc.toLowerCase().includes(q) || emoji === q;
+      });
+
+      renderEmojiGrid(filtered);
+    }
+
+    async function toggleEmojiReaction(msgId, emoji) {
+      if (!guestName) {
+        showToast("Please register your guest name before reacting.");
+        showIdentityModal();
+        return;
+      }
+
+      const existing = cachedReactions.find(r => r.message_id === msgId && r.guest_name === guestName && r.emoji === emoji);
+
+      if (existing) {
+        const { error } = await supabaseClient.from("message_reactions").delete().eq("id", existing.id);
+        if (error) showToast(error.message);
+      } else {
+        const { error } = await supabaseClient.from("message_reactions").insert({
+          message_id: msgId,
+          guest_name: guestName,
+          emoji: emoji,
+          user_id: localUserId
+        });
+        if (error) showToast(error.message);
+      }
+      await fetchInitialDatabasePayload();
+    }
+
+    // ─── CHAT TAB INTERFACES & CHOREOGRAPHY ───
+    function renderChatMessagesLayout() {
+      const container = document.getElementById("chatMessages");
+      if (!container) return; // safeguard split pane bindings
+      container.innerHTML = "";
+
+      getOfflineMessages().then(offlineMsgs => {
+        const allMessages = [...cachedMessages];
+
+        offlineMsgs.forEach(om => {
+          allMessages.push({
+            id: om.localId,
+            sender_name: om.sender_name,
+            text: om.text,
+            image_url: om.localImagePreview || null,
+            created_at: om.created_at,
+            isOfflinePending: true,
+            user_id: localUserId
+          });
+        });
+
+        allMessages.sort((a,b) => new Date(a.created_at) - new Date(b.created_at));
+
+        if (allMessages.length === 0) {
+          container.innerHTML = `<p style="text-align: center; color: var(--muted); padding: 40px 0;">No messages yet. Send a hello!</p>`;
+          return;
+        }
+
+        allMessages.forEach(msg => {
+          const wrapper = document.createElement("div");
+          const isMe = msg.user_id === localUserId;
+          
+          wrapper.className = `chat-bubble-wrapper ${isMe ? 'me' : 'other'}`;
+
+          const reactions = cachedReactions.filter(r => r.message_id === msg.id);
+          const reactionCounts = {};
+          reactions.forEach(r => {
+            reactionCounts[r.emoji] = (reactionCounts[r.emoji] || 0) + 1;
+          });
+
+          let reactionsHTML = "";
+          Object.keys(reactionCounts).forEach(emoji => {
+            const hasMyReaction = reactions.some(r => r.emoji === emoji && r.guest_name === guestName);
+            reactionsHTML += `
+              <span class="reaction-badge ${hasMyReaction ? 'active' : ''}" onclick="toggleEmojiReaction('${msg.id}', '${emoji}')">
+                ${emoji} <span>${reactionCounts[emoji]}</span>
+              </span>
+            `;
+          });
+
+          const date = new Date(msg.created_at);
+          const formattedTime = date.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+
+          wrapper.innerHTML = `
+            <span class="chat-sender">${msg.sender_name}</span>
+            ${msg.image_url ? `
+              <div class="chat-attachments" onclick="openLightbox('${msg.image_url}', 'photo')">
+                <img src="${msg.image_url}" alt="Attachment"/>
+              </div>
+            ` : ""}
+            <div class="chat-bubble ${msg.isOfflinePending ? 'sending' : ''}">
+              ${msg.text || ""}
+              <div style="font-size: 0.6rem; text-align: right; margin-top: 4px; opacity: 0.85;">
+                ${formattedTime}
+              </div>
+            </div>
+            ${msg.isOfflinePending ? `<span class="chat-sending-label">sending...</span>` : ""}
+            
+            <div style="display:flex; align-items:center; gap: 6px; margin-top:4px;">
+              <div class="reaction-bar">${reactionsHTML}</div>
+              ${!msg.isOfflinePending ? `
+                <button class="btn sm" style="padding: 2px 6px; font-size: 0.72rem; border-radius:99px;" onclick="showEmojiSelector('${msg.id}', event)">+</button>
+              ` : ""}
+            </div>
+          `;
+          container.appendChild(wrapper);
+        });
+
+        scrollChatToBottom();
+      });
+    }
+
+    function scrollChatToBottom() {
+      const container = document.getElementById("chatMessages");
+      if (container) {
+        container.scrollTop = container.scrollHeight;
+      }
+    }
+
+    let activeChatFileBlob = null;
+    let activeChatFileName = null;
+    
+    function triggerChatAttachment() {
+      document.getElementById("chatAttachmentInput").click();
+    }
+
+    function handleChatAttachment(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      activeChatFileBlob = file;
+      activeChatFileName = file.name;
+      showToast("Photo attached. Submit message to upload.");
+    }
+
+    async function sendChatMessage() {
+      const input = document.getElementById("chatTextInput");
+      const text = input.value.trim();
+      
+      if (!text && !activeChatFileBlob) return;
+      if (!guestName) {
+        showToast("Please register your guest name before sending messages.");
+        showIdentityModal();
+        return;
+      }
+
+      const messageText = text;
+      const fileObject = activeChatFileBlob;
+      const fileName = activeChatFileName;
+
+      input.value = "";
+      activeChatFileBlob = null;
+      activeChatFileName = null;
+
+      const localId = "msg_" + Date.now() + "_" + Math.random().toString(36).substr(2, 5);
+
+      if (!navigator.onLine) {
+        let localImagePreview = null;
+        if (fileObject) {
+          localImagePreview = URL.createObjectURL(fileObject);
+        }
+
+        const offlineMsg = {
+          localId,
+          sender_name: guestName,
+          text: messageText,
+          imageBlob: fileObject,
+          imageName: fileName,
+          localImagePreview,
+          created_at: new Date().toISOString()
+        };
+
+        await addMessageToOfflineDB(offlineMsg);
+        renderChatMessagesLayout();
+        showToast("Message queued offline.");
+        return;
+      }
+
+      let imageUrl = null;
+      if (fileObject) {
+        showToast("Uploading attachment...");
+        const fileExt = fileName.split(".").pop();
+        const path = `chat/${Date.now()}_${Math.random().toString(36).substr(2, 5)}.${fileExt}`;
+        const { data, error } = await supabaseClient.storage.from("media").upload(path, fileObject);
+        if (!error) {
+          const { data: pub } = supabaseClient.storage.from("media").getPublicUrl(path);
+          imageUrl = pub.publicUrl;
+        } else {
+          showToast("Attachment failed. Message sent text-only.");
+        }
+      }
+
+      const { error } = await supabaseClient.from("messages").insert({
+        sender_name: guestName,
+        text: messageText,
+        image_url: imageUrl,
+        user_id: localUserId
+      });
+
+      if (error) {
+        showToast(`Could not send: ${error.message}`);
+      } else {
+        await fetchInitialDatabasePayload();
+      }
+    }
+
+    // ─── SYSTEM LIGHTBOX FOR PHOTO WALL ───
+    function openLightbox(url, type) {
+      const box = document.getElementById("mediaLightbox");
+      const content = box.querySelector(".lightbox-content");
+      content.innerHTML = "";
+
+      if (type === "video") {
+        content.innerHTML = `<video src="${url}" controls autoplay style="width:100%; max-height:80vh;"></video>`;
+      } else {
+        content.innerHTML = `<img src="${url}" alt="Lightbox zoom preview"/>`;
+      }
+      box.classList.add("active");
+    }
+
+    function closeLightbox() {
+      document.getElementById("mediaLightbox").classList.remove("active");
+    }
+  </script>
+</body>
+</html>
