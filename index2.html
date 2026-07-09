@@ -268,7 +268,8 @@ a { color: var(--accent); text-decoration: none; }
 .msg-row.mine { align-self: flex-end; align-items: flex-end; }
 .msg-row.theirs { align-self: flex-start; align-items: flex-start; }
 .msg-meta { font-size: .62rem; color: var(--muted); margin: 6px 4px 2px; font-weight: 600; }
-.bubble { padding: 8px 13px; border-radius: 18px; font-size: .9rem; line-height: 1.35; word-break: break-word; }
+.bubble { padding: 8px 13px; border-radius: 18px; font-size: .9rem; line-height: 1.35; word-break: break-word; position: relative; }
+.bubble:hover .tile-del { opacity: 1; }
 .mine .bubble { background: var(--chat-mine); color: var(--chat-mine-text); border-bottom-right-radius: 5px; }
 .theirs .bubble { background: var(--chat-theirs); color: var(--chat-theirs-text); border-bottom-left-radius: 5px; }
 .bubble.sending { opacity: .55; }
@@ -1201,19 +1202,28 @@ function renderChat() {
   host.innerHTML = all.map(m => {
     const mine = m.sender_name === state.guestName;
     const rx = m._p ? {} : groupRx(m.id);
+    const canDel = !m._p && (state.isAdmin || m.user_id === state.userId);
     const status = m._p ? (m.status==='failed'
       ? `<div class="msg-status"><button class="retry-btn" data-retry="${m.localId}">⟳ Failed — retry</button></div>`
       : `<div class="msg-status">sending…</div>`) : '';
     const img = m.image_url ? `<img class="bubble-img" src="${esc(m.image_url)}" data-openimg="${esc(m.image_url)}" alt="">` : '';
+    const del = canDel ? `<button class="tile-del" data-del-msg="${m.id}">✕</button>` : '';
     return `<div class="msg-row ${mine?'mine':'theirs'}">
       <span class="msg-meta">${esc(m.sender_name)} · ${esc(relTime(m.created_at))}</span>
-      <div class="bubble ${m._p && m.status!=='failed' ? 'sending':''}" ${!m._p?`data-msg="${m.id}"`:''}>${m.text?esc(m.text):''}${img}</div>
+      <div class="bubble ${m._p && m.status!=='failed' ? 'sending':''}" ${!m._p?`data-msg="${m.id}"`:''}>${m.text?esc(m.text):''}${img}${del}</div>
       ${status}
       ${!m._p ? rxBar(m.id, rx) : ''}
     </div>`;
   }).join('');
   host.querySelectorAll('[data-openimg]').forEach(i => i.onclick = () => openLightbox(i.dataset.openimg, 'photo'));
   host.querySelectorAll('[data-retry]').forEach(b => b.onclick = () => retryChat(b.dataset.retry));
+  host.querySelectorAll('[data-del-msg]').forEach(b => b.onclick = async (e) => {
+    e.stopPropagation();
+    if (!confirm('Delete this message?')) return;
+    const { error } = await q(() => supa.from('messages').delete().eq('id', b.dataset.delMsg));
+    if (error) { toast("Couldn't delete that."); return; }
+    await loadMessages(); renderChat();
+  });
   host.querySelectorAll('[data-msg]').forEach(b => b.ondblclick = () => toggleRx(b.dataset.msg, '❤️'));
   host.querySelectorAll('[data-rx]').forEach(b => b.onclick = () => toggleRx(b.dataset.rx, b.dataset.emoji));
   host.querySelectorAll('[data-rxopen]').forEach(b => b.onclick = () => { const p = b.nextElementSibling; if (p) p.style.display = p.style.display==='none'?'inline-flex':'none'; });

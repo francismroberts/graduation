@@ -3366,7 +3366,7 @@
       container.innerHTML = "";
 
       getOfflineMessages().then(offlineMsgs => {
-        const allMessages = [].slice.call(cachedMessages);
+        const allMessages = [...cachedMessages];
 
         offlineMsgs.forEach(om => {
           allMessages.push({
@@ -3380,7 +3380,7 @@
           });
         });
 
-        allMessages.sort(function(a, b) { return new Date(a.created_at) - new Date(b.created_at); });
+        allMessages.sort((a,b) => new Date(a.created_at) - new Date(b.created_at));
 
         if (allMessages.length === 0) {
           container.innerHTML = `<p style="text-align: center; color: var(--muted); padding: 40px 0;">No messages yet. Send a hello!</p>`;
@@ -3391,7 +3391,7 @@
           const wrapper = document.createElement("div");
           const isMe = msg.user_id === localUserId;
           
-          wrapper.className = "chat-bubble-wrapper " + (isMe ? 'me' : 'other');
+          wrapper.className = `chat-bubble-wrapper ${isMe ? 'me' : 'other'}`;
 
           const reactions = cachedReactions.filter(r => r.message_id === msg.id);
           const reactionCounts = {};
@@ -3412,8 +3412,16 @@
           const date = new Date(msg.created_at);
           const formattedTime = date.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
 
+          const canDel = (isAdmin || msg.user_id === localUserId) && !msg.isOfflinePending;
+          const deleteButtonHTML = canDel ? `
+            <button onclick="deleteChatMessage('${msg.id}')" style="background:none; border:none; color:var(--rose); font-size:0.7rem; margin-left:6px; cursor:pointer;" title="Delete message">Delete</button>
+          ` : "";
+
           wrapper.innerHTML = `
-            <span class="chat-sender">${msg.sender_name}</span>
+            <div style="display: flex; align-items: center; gap: 6px; width: 100%; ${isMe ? 'justify-content: flex-end;' : 'justify-content: flex-start;'}">
+              <span class="chat-sender">${msg.sender_name}</span>
+              ${deleteButtonHTML}
+            </div>
             ${msg.image_url ? `
               <div class="chat-attachments" onclick="openLightbox('${msg.image_url}', 'photo')">
                 <img src="${msg.image_url}" alt="Attachment"/>
@@ -3492,12 +3500,12 @@
         }
 
         const offlineMsg = {
-          localId: localId,
+          localId,
           sender_name: guestName,
           text: messageText,
           imageBlob: fileObject,
           imageName: fileName,
-          localImagePreview: localImagePreview,
+          localImagePreview,
           created_at: new Date().toISOString()
         };
 
@@ -3511,7 +3519,7 @@
       if (fileObject) {
         showToast("Uploading attachment...");
         const fileExt = fileName.split(".").pop();
-        const path = "chat/" + Date.now() + "_" + Math.random().toString(36).substr(2, 5) + "." + fileExt;
+        const path = `chat/${Date.now()}_${Math.random().toString(36).substr(2, 5)}.${fileExt}`;
         const { data, error } = await supabaseClient.storage.from("media").upload(path, fileObject);
         if (!error) {
           const { data: pub } = supabaseClient.storage.from("media").getPublicUrl(path);
@@ -3529,9 +3537,22 @@
       });
 
       if (error) {
-        showToast("Could not send: " + error.message);
+        showToast(`Could not send: ${error.message}`);
       } else {
         await fetchInitialDatabasePayload();
+      }
+    }
+
+    async function deleteChatMessage(messageId) {
+      if (confirm("Are you sure you want to delete this message?")) {
+        showToast("Deleting message...");
+        const { error } = await supabaseClient.from("messages").delete().eq("id", messageId);
+        if (error) {
+          showToast(`Error deleting: ${error.message}`);
+        } else {
+          showToast("Message deleted.");
+          await fetchInitialDatabasePayload();
+        }
       }
     }
 
