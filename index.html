@@ -1598,6 +1598,55 @@
     let cachedMessages = [];
     let cachedReactions = [];
 
+    // Robust chainable mock client to prevent any runtime exceptions if Supabase is blocked
+    const createMockSupabase = () => {
+      const chainable = {};
+      const handler = {
+        get: function(target, prop) {
+          if (prop === 'then') {
+            return (resolve) => resolve({ data: [], error: null });
+          }
+          return function() {
+            return new Proxy(chainable, handler);
+          };
+        }
+      };
+      const chainProxy = new Proxy(chainable, handler);
+
+      return {
+        from: () => chainProxy,
+        auth: {
+          getSession: () => Promise.resolve({ data: { session: null }, error: null }),
+          signInAnonymously: () => Promise.resolve({ data: { user: { id: 'mock-user-id' } }, error: null }),
+          signInWithPassword: () => Promise.resolve({ data: { user: { id: ADMIN_UID } }, error: null }),
+          signOut: () => Promise.resolve({ error: null })
+        },
+        storage: {
+          from: () => ({
+            upload: () => Promise.resolve({ data: { path: 'mock-path' }, error: null }),
+            getPublicUrl: () => ({ data: { publicUrl: 'mock-public-url' } }),
+            remove: () => Promise.resolve({ error: null })
+          })
+        },
+        channel: () => ({
+          on: function() { return this; },
+          subscribe: () => ({})
+        })
+      };
+    };
+
+    // Connect to supabase Client safely with proxy fallback immediately upon script evaluation
+    try {
+      if (window.supabase) {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      } else {
+        throw new Error("Supabase script blocked or unavailable");
+      }
+    } catch (e) {
+      console.warn("Supabase initialization failed. Activating in-memory mock client.", e);
+      supabaseClient = createMockSupabase();
+    }
+
     // Measure Header height dynamically for flawless stickiness positioning under changing viewports
     function updateHeaderHeightCSSVar() {
       const header = document.querySelector(".app-header");
@@ -1666,7 +1715,7 @@
     // Search query map for emoji search bar
     const EMOJI_NAMES = {
       "😀":"smiley happy grin","😃":"smiley happy grin","😄":"smiley happy grin","😁":"smiley happy grin","😆":"smiley happy grin","😅":"smiley sweat happy","😂":"laugh cry joy laugh","🤣":"laugh rolling floor","😊":"smiley smile happy blush","😇":"angel innocent holy","🙂":"smile light","🙃":"upset reversed silly","😉":"wink eye","😌":"relieved content","😍":"love heart eyes","🥰":"hearts happy cute blush","😘":"kiss blow love","😋":"delicious yum tasty","😛":"tongue silly","😜":"tongue wink silly","🤪":"crazy wild silly","😎":"cool shades sleek","🤩":"star eyes impressed","🥳":"party celeb blowout","😏":"smirk sly","😭":"cry tear sob devastated","🥺":"please beg cute eyes","😤":"steam angry look","😡":"mad angry red","🤬":"swear curse angry","🤯":"mind blown shock","🥵":"hot sweat summer","🥶":"cold ice freeze","😱":"scream terror shock","🤔":"think query curious","🤫":"shh quiet silent","🤐":"zip mouth quiet","😴":"sleep tired zzz","😈":"devil horns","💀":"skull dead","👻":"ghost spooky","💩":"poop","👽":"alien","👾":"retro game monster","🤖":"robot machine","💋":"kiss lipstick","❤️":"heart red love","💖":"sparkle heart shine","🔥":"fire hot lit ablaze","✨":"sparkles magic shine","🌟":"star glowing shine","⭐":"star flat","💥":"explode crash boom","⚡":"lightning storm zap energy",
-      "👍":"thumbs up yes ok","👎":"thumbs down no","✊":"fist power","👊":"punch strike","🤛":"fist left","🤜":"fist right","🤞":"fingers crossed luck","✌️":"peace victory win","🤟":"love hand gesture","🤘":"horns rock on","👌":"ok standard good","🤌":"italian query gesture","🤏":"pinch tiny small","👈":"point left","👉":"point right","👆":"point up","👇":"point down","☝️":"point index","✋":"hand stop wave","🤚":"back hand wave","👋":"wave hello goodbye","💪":"muscle power strong","🙏":"pray please thanks appreciation","🙌":"hands raise celebrate praise","👏":"applause clipboard congrats","🤝":"handshake deal partners","👑":"king crown gold leader","🎓":"graduation cap degree student scholar university college",
+      "👍":"thumbs up yes ok","👎":"thumbs down no","✊":"fist power","👊":"punch strike","🤛":"fist left","🤜":"fist right","🤞":"fingers crossed luck","✌️":"peace victory win","🤟":"love hand gesture","🤘":"horns rock on","👌":"ok standard good","🤌":"italian query gesture","🤏":"pinch tiny small","👈":"point left","👉":"point right","👆":"point up","👇":"point down","☝️":"point index","✋":"hand stop wave","🤚":"back hand wave","👋":"wave hello goodbye","👋":"wave hello goodbye","👋":"wave hello goodbye","💪":"muscle power strong","🙏":"pray please thanks appreciation","🙌":"hands raise celebrate praise","👏":"applause clipboard congrats","🤝":"handshake deal partners","👑":"king crown gold leader","🎓":"graduation cap degree student scholar university college",
       "🎉":"party celebrate popper","🎊":"party ball celebrate","🎈":"balloon party float","🎂":"cake birthday celebrate","🍰":"cake slice bakery","🧁":"cupcake pastry","🥧":"pie tart","🍺":"beer mug gold","🍻":"beers toast clink","🥂":"cheers champagne celebrate toast","🍾":"champagne bottle pop celebrate","🍷":"wine glass red","🍸":"cocktail drink","🍹":"tropical cocktail drink","🥃":"whiskey glass liquor","🧉":"mate drink","☕":"coffee tea warm","🍵":"tea match cup","🍽️":"dinner plate fork","🍴":"fork knife dining","🍕":"pizza slice cheese","🍔":"burger fast food","🍟":"fries fast food","🌮":"taco mexican","🍣":"sushi japanese","🍩":"donut sweet pastry","🍪":"cookie chocolate","🍿":"popcorn cinema snack","🍫":"chocolate bar candy",
       "📍":"pin map location point","🚗":"car auto drive","🚕":"taxi cab yellow","🚙":"suv car auto","🚌":"bus shuttle","🏎️":"racecar formula speed fast velocity","🚲":"bicycle cycle bike","🛵":"scooter motor","🛥️":"boat yacht motorboat scenic","🚢":"ship cruise cargo","✈️":"airplane fly flight","🗺️":"map travel directions","🌐":"world global internet web site","🏙️":"city skyline view","🌃":"night city skyline","🏖️":"beach sand vacation summer","☀️":"sun sunny bright","🏫":"school university study campus class","🏨":"hotel stay checkin lobby"
     };
@@ -1863,40 +1912,6 @@
 
     // ─── INITIALIZATION FLOW ───
     window.addEventListener("load", async () => {
-      // Connect to supabase Client safely with proxy fallback if blocked
-      try {
-        if (window.supabase) {
-          supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        } else {
-          throw new Error("Supabase script blocked or unavailable");
-        }
-      } catch (e) {
-        console.warn("Supabase initialization failed. Activating in-memory mock client.", e);
-        supabaseClient = {
-          from: () => ({
-            select: () => ({
-              order: () => ({
-                order: () => Promise.resolve({ data: [], error: null })
-              }),
-              eq: () => Promise.resolve({ data: [], error: null })
-            }),
-            insert: () => Promise.resolve({ data: [], error: null }),
-            update: () => ({ eq: () => Promise.resolve({ data: [], error: null }) }),
-            delete: () => ({ eq: () => Promise.resolve({ data: [], error: null }) })
-          }),
-          auth: {
-            getSession: () => Promise.resolve({ data: { session: null }, error: null }),
-            signInAnonymously: () => Promise.resolve({ data: { user: { id: 'mock-user-id' } }, error: null }),
-            signInWithPassword: () => Promise.resolve({ data: { user: { id: ADMIN_UID } }, error: null }),
-            signOut: () => Promise.resolve({ error: null })
-          },
-          channel: () => ({
-            on: function() { return this; },
-            subscribe: () => ({})
-          })
-        };
-      }
-
       // Listen to connectivity status changes
       window.addEventListener("online", handleConnectivityChange);
       window.addEventListener("offline", handleConnectivityChange);
@@ -2111,6 +2126,36 @@
       // Direct HTTP Polling to bypass WebSocket SecurityError limits in Canvas environment
       startPollingFallback();
     }
+
+    // ─── TAB NAVIGATION MANAGER ───
+    document.querySelectorAll(".nav-tab-btn, .bottom-bar-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        // Sync active state indicators for both tab elements (Top nav and Mobile nav)
+        const targetTab = btn.dataset.tab;
+        
+        document.querySelectorAll(".nav-tab-btn, .bottom-bar-btn").forEach(b => {
+          if (b.dataset.tab === targetTab) {
+            b.classList.add("active");
+          } else {
+            b.classList.remove("active");
+          }
+        });
+
+        document.querySelectorAll(".tab-page").forEach(page => page.classList.remove("active"));
+        
+        const activeTabId = `page-${targetTab}`;
+        const activePage = document.getElementById(activeTabId);
+        if (activePage) activePage.classList.add("active");
+
+        // Specific actions on tab opens
+        if (targetTab === "chat") {
+          scrollChatToBottom();
+        }
+        
+        // Recalculate dynamic sticky placement metric
+        setTimeout(updateHeaderHeightCSSVar, 50);
+      });
+    });
 
     // ─── GUEST USER REGISTRY ───
     function showIdentityModal() {
